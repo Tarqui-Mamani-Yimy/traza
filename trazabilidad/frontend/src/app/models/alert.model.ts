@@ -1,5 +1,18 @@
 // Modelos de alertas e incidencias (CU-024)
 
+// Etiquetas legibles de los tipos de alerta (incluye CU-040 clonación y CU-041 fraude en devolución).
+export const TIPO_ALERTA_LABELS: Record<string, string> = {
+  temperatura: 'Temperatura',
+  humedad: 'Humedad',
+  vibracion: 'Vibración',
+  retraso_aduanero: 'Retraso Aduanero',
+  fraude_autenticidad: 'Fraude de Autenticidad',
+  inconsistencia_cadena: 'Inconsistencia de Cadena',
+  clonacion_dispositivo: 'Posible clonación',
+  fraude_devolucion: 'Fraude en devolución',
+  incidencia_operativa: 'Incidencia Operativa'
+};
+
 export interface Alerta {
   idalerta: number;
   idtenant: number;

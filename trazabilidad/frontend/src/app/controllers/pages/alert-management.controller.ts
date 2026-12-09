@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AlertService } from '../services/alert.service';
 import { UnitService } from '../services/unit.service';
-import { Alerta, AlertaSummary, CreateAlertaRequest } from '../../models/alert.model';
+import { Alerta, AlertaSummary, CreateAlertaRequest, TIPO_ALERTA_LABELS } from '../../models/alert.model';
 
 @Component({
   selector: 'app-alert-management',
@@ -52,6 +52,8 @@ export class AlertManagementController implements OnInit {
     { value: 'retraso_aduanero', label: 'Retraso Aduanero' },
     { value: 'fraude_autenticidad', label: 'Fraude de Autenticidad' },
     { value: 'inconsistencia_cadena', label: 'Inconsistencia de Cadena' },
+    { value: 'clonacion_dispositivo', label: 'Posible clonación' },
+    { value: 'fraude_devolucion', label: 'Fraude en devolución' },
     { value: 'incidencia_operativa', label: 'Incidencia Operativa' }
   ];
 
@@ -206,6 +208,10 @@ export class AlertManagementController implements OnInit {
       default:
         return 'st-pendiente';
     }
+  }
+
+  etiquetaTipo(tipo: string): string {
+    return TIPO_ALERTA_LABELS[tipo] || tipo;
   }
 
   etiquetaEstado(estado: string): string {

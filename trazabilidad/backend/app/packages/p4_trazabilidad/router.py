@@ -8,6 +8,7 @@ from app.packages.p4_trazabilidad.controllers.cu021_eventos_transporte.transport
 from app.packages.p4_trazabilidad.controllers.cu022_ia.ai_report_controller import router as ai_report_router
 from app.packages.p4_trazabilidad.controllers.cu023_reporte_sospecha.suspicion_controller import router as suspicion_router
 from app.packages.p4_trazabilidad.controllers.cu024_alertas.alert_controller import router as alert_router
+from app.packages.p4_trazabilidad.controllers.cu040_deteccion_clonacion.clone_detection_controller import router as clone_detection_router
 
 router = APIRouter()
 
@@ -23,3 +24,4 @@ router.include_router(transport_event_router)
 router.include_router(suspicion_router)
 router.include_router(alert_router)
 router.include_router(ai_report_router)
+router.include_router(clone_detection_router)

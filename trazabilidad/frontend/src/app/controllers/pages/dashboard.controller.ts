@@ -171,6 +171,13 @@ export class DashboardController implements OnInit {
           roles.includes('GestorOperaciones')
         );
 
+      case 'clone-detection':
+        return (
+          roles.includes('AdministradorEmpresa') ||
+          roles.includes('GestorOperaciones') ||
+          roles.includes('Auditor')
+        );
+
       case 'documents':
         return (
           roles.includes('AdministradorEmpresa') ||

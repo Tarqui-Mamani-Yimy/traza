@@ -13,6 +13,7 @@ from app.models.cu014_ubicaciones.location import Ubicacion
 from app.models.cu002_usuarios.user import User
 from app.controllers.cu004_autenticacion.auth_controller import get_current_user
 from app.controllers.shared import resolve_tenant_id, require_roles
+from app.services.clone_detection_service import detect_clones_for_unit
 from app.views.cu015_unidades_producto.unit_views import (
     UnitCreate,
     UnitUpdate,
@@ -150,6 +151,9 @@ class UnitController:
             estado=data.estado or "disponible"
         )
         db.add(unit)
+        db.flush()
+        # CU-040: flag identifiers already registered on another unit (any tenant).
+        detect_clones_for_unit(db, unit, user.idusuario)
         db.commit()
         db.refresh(unit)
         return UnitResponse.model_validate(unit)
@@ -191,6 +195,7 @@ class UnitController:
                 )
             unit.idubicacionactual = data.idubicacionactual
 
+        ids_antes = (unit.numeroserie, unit.imei1, unit.imei2, unit.eid)
         if data.numeroserie is not None:
             unit.numeroserie = data.numeroserie
         if data.imei1 is not None:
@@ -201,6 +206,10 @@ class UnitController:
             unit.eid = data.eid
         if data.estado is not None:
             unit.estado = data.estado
+
+        if (unit.numeroserie, unit.imei1, unit.imei2, unit.eid) != ids_antes:
+            db.flush()
+            detect_clones_for_unit(db, unit, user.idusuario)
 
         db.commit()
         db.refresh(unit)

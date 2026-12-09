@@ -94,7 +94,7 @@
               <tr>
                 <td><span class="code-id">#{{ a.idalerta }}</span></td>
                 <td>{{ a.fechadeteccion | date: 'short' }}</td>
-                <td>{{ a.tipoalerta }}</td>
+                <td>{{ etiquetaTipo(a.tipoalerta) }}</td>
                 <td><span class="sev-badge" [ngClass]="gravedadClass(a.gravedad)">{{ a.gravedad }}</span></td>
                 <td><span class="st-badge" [ngClass]="estadoClass(a.estado)">{{ a.estado }}</span></td>
                 <td>{{ a.numeroserie || '—' }}</td>

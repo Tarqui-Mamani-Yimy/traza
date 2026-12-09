@@ -21,6 +21,7 @@ import { ReceptionManagementController } from './controllers/pages/reception-man
 import { QrManagementController } from './controllers/pages/qr-management.controller';
 import { TransportManagementController } from './controllers/pages/transport-management.controller';
 import { AlertManagementController } from './controllers/pages/alert-management.controller';
+import { CloneDetectionController } from './controllers/pages/clone-detection.controller';
 import { DocumentManagementController } from './controllers/pages/document-management.controller';
 import { CertificateManagementController } from './controllers/pages/certificate-management.controller';
 import { TraceabilityController } from './controllers/pages/traceability.controller';
@@ -60,6 +61,7 @@ export const routes: Routes = [
   { path: 'qr-codes', component: QrManagementController, canActivate: [authGuard, roleGuard(['AdministradorEmpresa', 'GestorOperaciones', 'GestorVentasPostventa'])] },
   { path: 'shipments', component: TransportManagementController, canActivate: [authGuard, roleGuard(['AdministradorEmpresa', 'GestorOperaciones', 'Auditor'])] },
   { path: 'alerts', component: AlertManagementController, canActivate: [authGuard, roleGuard(['AdministradorEmpresa', 'GestorOperaciones'])] },
+  { path: 'clone-detection', component: CloneDetectionController, canActivate: [authGuard, roleGuard(['SuperAdministrador', 'AdministradorEmpresa', 'GestorOperaciones', 'Auditor'])] },
   { path: 'documents', component: DocumentManagementController, canActivate: [authGuard, roleGuard(['AdministradorEmpresa', 'GestorVentasPostventa'])] },
   { path: 'certificates', component: CertificateManagementController, canActivate: [authGuard, roleGuard(['AdministradorEmpresa', 'GestorOperaciones', 'Auditor'])] },
   { path: 'traceability', component: TraceabilityController, canActivate: [authGuard, roleGuard(['AdministradorEmpresa', 'GestorOperaciones', 'GestorVentasPostventa', 'Auditor'])] },

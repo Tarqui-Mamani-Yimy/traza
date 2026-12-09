@@ -1,0 +1,182 @@
+<div class="clone-wrapper">
+  <header class="clone-nav">
+    <div class="brand">
+      <span class="logo-icon">🧬</span>
+      <span class="brand-name">Detección de Clonación (CU-040)</span>
+    </div>
+    <div class="nav-actions">
+      <a routerLink="/dashboard" class="btn-secondary">Volver al Panel</a>
+      @if (canManage()) {
+        <button class="btn-primary" [disabled]="isScanning()" (click)="scanInventory()">
+          {{ isScanning() ? 'Escaneando...' : 'Escanear inventario' }}
+        </button>
+      }
+    </div>
+  </header>
+
+  <main class="clone-content">
+    @if (successMessage()) {
+      <div class="alert-success">{{ successMessage() }}</div>
+    }
+    @if (errorMessage()) {
+      <div class="alert-error">{{ errorMessage() }}</div>
+    }
+
+    <div class="filter-bar">
+      <select [ngModel]="selectedEstado()" (ngModelChange)="selectedEstado.set($event); loadReviews()">
+        @for (e of estados; track e.value) {
+          <option [value]="e.value">{{ e.label }}</option>
+        }
+      </select>
+      <div class="total-count">Total: <strong>{{ reviews().length }}</strong> revisiones</div>
+    </div>
+
+    <div class="grid-card">
+      @if (isLoading()) {
+        <div class="empty-row">Cargando revisiones...</div>
+      } @else {
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Fecha</th>
+              <th>Unidad</th>
+              <th>Identificador duplicado</th>
+              <th>Misma empresa</th>
+              <th>Otras empresas</th>
+              <th>Blockchain</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of reviews(); track r.idrevision) {
+              <tr>
+                <td><span class="code-id">#{{ r.idrevision }}</span></td>
+                <td>{{ r.fechadeteccion | date: 'short' }}</td>
+                <td>{{ r.numeroserie || '—' }}</td>
+                <td>{{ etiquetaIdentificador(r.tipoidentificador) }}: {{ r.valoridentificador }}</td>
+                <td>{{ r.coincidencias_misma_empresa }}</td>
+                <td>{{ r.coincidencias_otras_empresas }}</td>
+                <td>{{ r.registros_blockchain }}</td>
+                <td><span class="st-badge" [ngClass]="estadoClass(r.estado)">{{ etiquetaEstado(r.estado) }}</span></td>
+                <td><button class="btn-sm-edit" (click)="openDetail(r)">Ver detalle</button></td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="9" class="empty-row">No hay revisiones con el filtro seleccionado.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+  </main>
+
+  @if (detail(); as d) {
+    <div class="modal-backdrop">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>Revisión #{{ d.idrevision }} · {{ etiquetaEstado(d.estado) }}</h3>
+          <button class="btn-close" (click)="closeDetail()">×</button>
+        </div>
+        <div class="modal-body">
+          @if (d.alerta; as a) {
+            <section class="detail-section">
+              <h4>Alerta #{{ a.idalerta }}
+                <span class="sev-badge" [ngClass]="gravedadClass(a.gravedad)">{{ a.gravedad }}</span>
+                <span class="st-badge st-pendiente">{{ a.estado }}</span>
+              </h4>
+              <p>{{ a.descripcion }}</p>
+            </section>
+          }
+
+          <section class="detail-section">
+            <h4>Unidad sospechosa</h4>
+            <ul class="kv-list">
+              <li><span>Número de serie</span><strong>{{ d.unidad.numeroserie }}</strong></li>
+              <li><span>IMEI 1</span><strong>{{ d.unidad.imei1 || '—' }}</strong></li>
+              <li><span>IMEI 2</span><strong>{{ d.unidad.imei2 || '—' }}</strong></li>
+              <li><span>EID</span><strong>{{ d.unidad.eid || '—' }}</strong></li>
+              <li><span>Estado actual</span><strong>{{ d.unidad.estado || '—' }}</strong></li>
+              <li><span>Variante</span><strong>{{ d.unidad.variante || '—' }}</strong></li>
+            </ul>
+          </section>
+
+          <section class="detail-section">
+            <h4>Coincidencias</h4>
+            <p>
+              Identificador: <strong>{{ etiquetaIdentificador(d.tipoidentificador) }} {{ d.valoridentificador }}</strong>.
+              Registrado en <strong>{{ d.coincidencias_otras_empresas }}</strong> unidad(es) de otras empresas
+              (por privacidad no se muestran sus datos).
+            </p>
+            @if (d.coincidencias_misma_empresa.length) {
+              <table class="data-table">
+                <thead><tr><th>ID unidad</th><th>Número de serie</th><th>Estado</th></tr></thead>
+                <tbody>
+                  @for (m of d.coincidencias_misma_empresa; track m.idunidad) {
+                    <tr><td>{{ m.idunidad }}</td><td>{{ m.numeroserie }}</td><td>{{ m.estado || '—' }}</td></tr>
+                  }
+                </tbody>
+              </table>
+            } @else {
+              <p class="muted">Sin coincidencias en la misma empresa.</p>
+            }
+          </section>
+
+          <section class="detail-section">
+            <h4>Registros Blockchain</h4>
+            @if (d.registros_blockchain.length) {
+              <table class="data-table">
+                <thead><tr><th>Unidad</th><th>Tx Hash</th><th>Payload Hash</th><th>Red</th><th>Estado</th><th>Envío</th></tr></thead>
+                <tbody>
+                  @for (b of d.registros_blockchain; track $index) {
+                    <tr>
+                      <td>{{ b.idunidad }}</td>
+                      <td class="mono">{{ b.txhash || '—' }}</td>
+                      <td class="mono">{{ b.payloadhash }}</td>
+                      <td>{{ b.network || '—' }}</td>
+                      <td>{{ b.estado || '—' }}</td>
+                      <td>{{ b.fechaenvio | date: 'short' }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            } @else {
+              <p class="muted">No hay registros Blockchain asociados.</p>
+            }
+          </section>
+
+          @if (d.estado !== 'pendiente') {
+            <section class="detail-section">
+              <h4>Resultado de la revisión</h4>
+              <p>{{ d.observacion || '—' }}</p>
+            </section>
+          } @else if (canManage()) {
+            <section class="detail-section">
+              <h4>Registrar resultado</h4>
+              <div class="form-group">
+                <label>Resultado *</label>
+                <select [ngModel]="resolveResultado()" (ngModelChange)="resolveResultado.set($event)">
+                  <option value="descartado">Descartado (no es clon)</option>
+                  <option value="clon_confirmado">Clon confirmado (retirar unidad)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Observación * (mín. 3 caracteres)</label>
+                <textarea rows="3" [ngModel]="resolveObservacion()" (ngModelChange)="resolveObservacion.set($event)"
+                  placeholder="Detalle de la verificación realizada..."></textarea>
+              </div>
+            </section>
+          }
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" (click)="closeDetail()">Cerrar</button>
+          @if (d.estado === 'pendiente' && canManage()) {
+            <button class="btn-primary" [disabled]="isSaving()" (click)="saveResolution()">Guardar resultado</button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

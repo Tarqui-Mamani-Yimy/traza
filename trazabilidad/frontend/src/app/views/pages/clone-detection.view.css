@@ -1,0 +1,47 @@
+.clone-wrapper { min-height: 100vh; background-color: #0f172a; color: #f8fafc; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+.clone-nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background-color: #1e293b; border-bottom: 1px solid #334155; }
+.brand { display: flex; align-items: center; gap: 0.75rem; }
+.logo-icon { font-size: 1.5rem; }
+.brand-name { font-size: 1.25rem; font-weight: 700; color: #38bdf8; }
+.nav-actions { display: flex; gap: 0.75rem; }
+.clone-content { padding: 2rem; max-width: 1280px; margin: 0 auto; }
+.filter-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; gap: 1rem; }
+.filter-bar select, .form-group select, .form-group textarea { background: #0f172a; color: #f8fafc; border: 1px solid #334155; border-radius: 6px; padding: 0.5rem 0.75rem; }
+.total-count { color: #94a3b8; }
+.total-count strong { color: #f8fafc; }
+.grid-card { background-color: #1e293b; border: 1px solid #334155; border-radius: 10px; overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th { text-align: left; padding: 0.75rem 1rem; font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; border-bottom: 1px solid #334155; }
+.data-table td { padding: 0.75rem 1rem; border-bottom: 1px solid #263449; font-size: 0.875rem; }
+.empty-row { text-align: center; padding: 2rem; color: #64748b; }
+.code-id { font-family: monospace; color: #38bdf8; }
+.mono { font-family: monospace; font-size: 0.75rem; word-break: break-all; }
+.sev-badge, .st-badge { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; margin-left: 0.4rem; }
+.sev-critica { background: #7f1d1d; color: #fca5a5; }
+.sev-alta { background: #7c2d12; color: #fdba74; }
+.sev-media { background: #713f12; color: #fde68a; }
+.st-pendiente { background: #78350f; color: #fcd34d; }
+.st-clon { background: #7f1d1d; color: #fca5a5; }
+.st-descartado { background: #064e3b; color: #6ee7b7; }
+.btn-primary { background: #0284c7; color: #fff; border: none; border-radius: 6px; padding: 0.5rem 1rem; font-weight: 600; cursor: pointer; }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-secondary { background: #334155; color: #f8fafc; border: none; border-radius: 6px; padding: 0.5rem 1rem; text-decoration: none; cursor: pointer; }
+.btn-sm-edit { background: #1d4ed8; color: #fff; border: none; border-radius: 6px; padding: 0.3rem 0.7rem; cursor: pointer; font-size: 0.8rem; }
+.btn-sm-edit:hover { background: #2563eb; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); display: flex; justify-content: center; align-items: flex-start; padding: 2rem 1rem; overflow-y: auto; z-index: 50; }
+.modal-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; width: 100%; max-width: 860px; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; border-bottom: 1px solid #334155; }
+.modal-header h3 { margin: 0; }
+.btn-close { background: none; border: none; color: #94a3b8; font-size: 1.5rem; cursor: pointer; }
+.modal-body { padding: 1.5rem; }
+.modal-footer { display: flex; justify-content: flex-end; gap: 0.75rem; padding: 1rem 1.5rem; border-top: 1px solid #334155; }
+.detail-section { margin-bottom: 1.5rem; }
+.detail-section h4 { margin: 0 0 0.5rem; color: #38bdf8; }
+.muted { color: #64748b; }
+.kv-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.5rem 1.5rem; }
+.kv-list li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #263449; padding: 0.3rem 0; }
+.kv-list span { color: #94a3b8; }
+.form-group { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem; }
+.form-group label { font-size: 0.8rem; color: #94a3b8; }
+.alert-success { background: #064e3b; color: #6ee7b7; border: 1px solid #059669; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 1rem; }
+.alert-error { background: #7f1d1d; color: #fca5a5; border: 1px solid #dc2626; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 1rem; }
