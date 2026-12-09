@@ -29,12 +29,21 @@ Branch: `feature/antifraude-clonacion-devoluciones` · Delivery: ask-on-risk · 
 ### Deployment
 - S14 Deploy to AWS after both features ("una vez terminado esto quiero que hagas el despliegue en aws"), with help from `agy` (Neon model). Needs account/region/service authorization.
 
+### Follow-up (2026-12-08)
+- S15 "si, quiero que dejes poblado para hacer mis propias pruebas" — demo data for CU-040/CU-041 in tenant 1 (local + AWS), with a guide.
+- S16 Keep the E2E tests in the repo (answer "si" to the offer).
+- S17 Fix UI issues 2 and 3 found by E2E.
+
 ## Tasks
 - [x] T1 S3,S4,S7,S12,S13 foundation: migration + models — inline — 0bc06e4
 - [x] T2 S1-S6 clone detection backend + web page — delegated (parallel writer) — 7317e93, fix 2c2d2cd
 - [x] T3 S7-S13 return verification backend + web — delegated (parallel writer) — d5df1f7
 - [x] T4 docs (HANDOFF, CURRENT_STATE, NEXT_STEPS, USE_CASES_MAP, ADR-017/018) — inline — d7edcc0
 - [x] T5 S14 AWS deployment (EC2 + RDS + S3/CloudFront) — inline — 2dc646b; live at https://d1h2syuzohtixp.cloudfront.net
+
+- [x] T6 S15 demo seed script (idempotent, --remove) run local + AWS — inline — 7ef7430
+- [x] T7 S16 Playwright E2E suite in repo using the demo seed — inline — 7ef7430
+- [x] T8 S17 UI fixes (EID wrap, selector reset) + lazy import fix — inline — 2e3ea29
 
 ## Log
 - L1 (2026-12-08) user request: "PRIMERO: Detección inteligente de dispositivos clonados y SEGUNDO:Sistema antifraude en devoluciones, ademas de que me pasaron lo siguiente, como HU pero desordenado, puedes filtrarlo por favor [HU texts quoted in Specs] ... una vez terminado esto quiero que hagas el despliegue en aws, en donde te abri un compañero en el que te puedes apoyar es agy con el modelo de Neon, ayudate con el"
@@ -46,3 +55,5 @@ Branch: `feature/antifraude-clonacion-devoluciones` · Delivery: ask-on-risk · 
 - L7 native review (risk, reliability) on 0bc06e4..7317e93: consent granted; R3-001 CRITICAL (resolved reviews reopened by later scans) fixed with RED/GREEN regression test in 2c2d2cd (280 passed); targeted validation approved; acknowledged (review-534ff19089e04195). 8 non-blocking warnings left as follow-ups.
 - L8 AWS: RDS traza-db restored (7697 units) + migration applied; EC2 i-087eba42d44288160 via SSM; CloudFront E33FBHZPV5A2Y7. Smoke: /health 200 db connected, SPA routes 200, API 401 without token, login + clone reviews + sale search OK, HTTP->HTTPS 301, direct EC2 blocked. agy (gemini-4-neon-high) reviewed deploy requirements (env vars, prod apiUrl, .dockerignore, health/debug endpoints).
 - L9 native review (risk, resilience) on deploy slice 2dc646b..d7edcc0: consent granted, approved and acknowledged (review-b96621b917d336bd). Advisories: origin reachable from any CloudFront distribution (add secret origin header), PGPASSWORD on docker CLI in restore.sh, no rollback in deploy.sh, DB password not URL-encoded, restore errors swallowed.
+- L10 (2026-12-08) user: "si, quiero que dejes poblado para hacer mis propias pruebas" → T6-T8.
+- L11 E2E: ad-hoc 14/14 on clean local DB; repo suite 10/10 local, 9/9 on AWS (scan excluded so real units are not flagged). Seed reset verified idempotent and restores non-demo units flagged by a scan. Demo data reseeded on local + AWS after the runs. Pre-existing: protected routes redirect to /dashboard on direct load/F5.

@@ -28,6 +28,10 @@ La instancia se administra con **SSM** (Session Manager / Run Command); no tiene
 2. Subir `dist/frontend/browser/*` a `s3://traza-web-238391222527/` con `Cache-Control: no-cache`.
 3. Si se cambió algo cacheable, crear una invalidación `/*` en la distribución.
 
+## Datos demo para pruebas
+Ver `docs/GUIA_PRUEBAS_ANTIFRAUDE.md`. Resembrar por SSM:
+`docker run --rm --env-file /opt/traza/backend.env traza-backend:latest python seed_antifraud_demo.py`
+
 ## Variables opcionales
 Gemini, SMTP, Stripe y Blockchain no están configurados. Para habilitarlos, crear
 parámetros `/traza/...` y agregarlos al `backend.env` que genera `/opt/traza/deploy.sh`.

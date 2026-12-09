@@ -18,6 +18,11 @@
 * **CU-041 (P5) `/api/v1/return-verification`:** búsqueda de venta por código (`V-000123`) o N° de factura, unidades vendidas, verificación de serie/IMEI con registro persistente y alerta `fraude_devolucion` si no coincide. `PATCH /api/v1/returns/{id}/estado` a `aprobada`/`procesada` ahora devuelve **409** si alguna unidad no tiene una verificación exitosa (cambio de contrato pedido por la HU). Pestaña "Verificación antifraude" en `/post-sales`.
 * **Pruebas:** 280 tests verdes (252 previos + 28 nuevos) contra PostgreSQL local en Docker (`traza-db`, `127.0.0.1:5435`, restaurado desde `docs/informes/supabase_dump_completo.sql`). Verificador independiente: S1–S13 PASS. Revisión nativa aprobada tras una corrección (revisiones resueltas no se reabren).
 
+### Datos demo y pruebas E2E
+* `seed_antifraud_demo.py` (idempotente) deja escenarios CU-040/CU-041 en el tenant 1, en local y en AWS; guía en `docs/GUIA_PRUEBAS_ANTIFRAUDE.md`.
+* Suite Playwright `trazabilidad/frontend/e2e/antifraud.spec.ts` (`npm run e2e`): 10/10 en local y 9/9 en AWS (sin el escaneo).
+* Hallazgo previo, no corregido: abrir una ruta protegida por URL directa o con F5 redirige a `/dashboard`.
+
 ### Despliegue AWS (us-east-1, cuenta 238391222527) — ver `trazabilidad/deploy/aws/README.md`
 * Frontend: S3 privado `traza-web-238391222527` + CloudFront `E33FBHZPV5A2Y7` → **https://d1h2syuzohtixp.cloudfront.net**
 * Backend: EC2 t3.micro `i-087eba42d44288160` (Docker, IP elástica 32.193.70.222, solo accesible desde CloudFront) detrás de `/api/*` y `/health`.
