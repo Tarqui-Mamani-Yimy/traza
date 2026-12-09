@@ -1,0 +1,601 @@
+<div class="dashboard-wrapper">
+  <header class="dashboard-nav">
+    <div class="brand">
+      <span class="logo-icon">🛡️</span>
+      <span class="brand-name">Sistema Trazabilidad Multi-Tenant</span>
+    </div>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      @if (canAccess('tenants')) {
+      <a routerLink="/tenants"
+        style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #334155; border-radius: 6px;">
+        🏢 Empresas
+      </a>
+      }
+      @if (canAccess('users')) {
+      <a routerLink="/users"
+        style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #334155; border-radius: 6px;">
+        👥 Usuarios
+      </a>
+      }
+      @if (canAccess('roles')) {
+      <a routerLink="/roles"
+        style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #334155; border-radius: 6px;">
+        🔑 Roles
+      </a>
+      }
+      @if (canAccess('subscription-plans')) {
+      <a routerLink="/subscription-plans"
+        style="color: #a855f7; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #581c87; border-radius: 6px; border: 1px solid #9333ea;">
+        💎 Planes SaaS (CU-036)
+      </a>
+      }
+      @if (canAccess('subscriptions')) {
+      <a routerLink="/subscriptions"
+        style="color: #a855f7; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #3b0764; border-radius: 6px; border: 1px solid #7e22ce;">
+        💳 Suscripciones (CU-037)
+      </a>
+      }
+      @if (canAccess('bitacora')) {
+      <a routerLink="/bitacora"
+        style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #334155; border-radius: 6px;">
+        📜 Bitácora
+      </a>
+      }
+      @if (canAccess('categories')) {
+      <a routerLink="/categories"
+        style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #334155; border-radius: 6px;">
+        🏷️ Categorías
+      </a>
+      }
+      @if (canAccess('products')) {
+      <a routerLink="/products"
+        style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #334155; border-radius: 6px;">
+        📦 Productos
+      </a>
+      }
+      @if (canAccess('certifications')) {
+      <a routerLink="/certifications"
+        style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #334155; border-radius: 6px;">
+        📜 Certificaciones
+      </a>
+      }
+      @if (canAccess('tenant-catalog')) {
+      <a routerLink="/tenant-catalog"
+        style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #334155; border-radius: 6px;">
+        🏬 Catálogo Empresa
+      </a>
+      }
+      @if (canAccess('actors')) {
+      <a routerLink="/actors"
+        style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #334155; border-radius: 6px;">
+        🤝 Actores Cadena
+      </a>
+      }
+      @if (canAccess('locations')) {
+      <a routerLink="/locations"
+        style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #334155; border-radius: 6px;">
+        📍 Ubicaciones
+      </a>
+      }
+      @if (canAccess('units')) {
+      <a routerLink="/units"
+        style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #334155; border-radius: 6px;">
+        📱 Unidades (Serial/IMEI)
+      </a>
+      }
+      @if (canAccess('purchases')) {
+      <a routerLink="/purchases"
+        style="color: #34d399; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #064e3b; border-radius: 6px; border: 1px solid #059669;">
+        📋 Compras (CU-011)
+      </a>
+      }
+      @if (canAccess('receptions')) {
+      <a routerLink="/receptions"
+        style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #0c4a6e; border-radius: 6px; border: 1px solid #0284c7;">
+        📥 Recepciones (CU-012)
+      </a>
+      }
+      @if (canAccess('qr-codes')) {
+      <a routerLink="/qr-codes"
+        style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #0c4a6e; border-radius: 6px; border: 1px solid #0284c7;">
+        🔲 Códigos QR (CU-016)
+      </a>
+      }
+      @if (canAccess('shipments')) {
+      <a routerLink="/shipments"
+        style="color: #fbbf24; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #451a03; border-radius: 6px; border: 1px solid #d97706;">
+        🚚 Transporte (CU-019/020/021)
+      </a>
+      }
+      @if (canAccess('traceability')) {
+      <a routerLink="/traceability"
+        style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #0c4a6e; border-radius: 6px; border: 1px solid #0284c7;">
+        🔍 Trazabilidad (CU-022)
+      </a>
+      }
+      @if (canAccess('certificates')) {
+      <a routerLink="/certificates"
+        style="color: #a5b4fc; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #312e81; border-radius: 6px; border: 1px solid #6366f1;">
+        🔗 Certificados (CU-034)
+      </a>
+      }
+      @if (canAccess('documents')) {
+      <a routerLink="/documents"
+        style="color: #6ee7b7; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #064e3b; border-radius: 6px; border: 1px solid #059669;">
+        📎 Documentos (CU-032)
+      </a>
+      }
+      @if (canAccess('alerts')) {
+      <a routerLink="/alerts"
+        style="color: #fca5a5; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #7f1d1d; border-radius: 6px; border: 1px solid #dc2626;">
+        🚨 Alertas (CU-024)</a>
+      <a routerLink="/report-suspicion" style="color: #f87171; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #450a0a; border-radius: 6px; border: 1px solid #991b1b;">⚠️ Denuncias (CU-023)</a>
+      }
+      @if (canAccess('sales')) {
+      <a routerLink="/sales"
+        style="color: #7dd3fc; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #0c4a6e; border-radius: 6px; border: 1px solid #0284c7;">
+        💳 Ventas y Pagos (CU-025/026/027/028)
+      </a>
+      }
+      @if (canAccess('post-sales')) {
+      <a routerLink="/post-sales"
+        style="color: #a7f3d0; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #064e3b; border-radius: 6px; border: 1px solid #059669;">
+        🛠️ Postventa (CU-029/030/031)
+      </a>
+      }
+      @if (canAccess('reports')) {
+      <a routerLink="/reports"
+        style="color: #c4b5fd; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #4c1d95; border-radius: 6px; border: 1px solid #7c3aed;">
+        📊 Reportes y Dashboard (CU-035)
+      </a>
+      }
+      @if (canAccess('quotas')) {
+      <a routerLink="/quotas"
+        style="color: #fcd34d; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #78350f; border-radius: 6px; border: 1px solid #d97706;">
+        📈 Cuotas del Plan (CU-038)
+      </a>
+      }
+      @if (canAccess('billing')) {
+      <a routerLink="/billing"
+        style="color: #fbcfe8; text-decoration: none; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.7rem; background-color: #831843; border-radius: 6px; border: 1px solid #db2777;">
+        🧾 Facturación (CU-039/040)
+      </a>
+      }
+
+      @if (currentUser()?.tenant) {
+      <span style="background: #1e293b; color: #38bdf8; border: 1px solid #334155; padding: 0.35rem 0.6rem; border-radius: 6px; font-weight: 600; font-size: 0.8rem;">
+        🏢 {{ currentUser()?.tenant?.nombre }}
+      </span>
+      }
+
+      <button (click)="toggleAiModal()"
+        style="background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%); color: white; border: none; padding: 0.45rem 0.95rem; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer; display: flex; align-items: center; gap: 0.4rem; box-shadow: 0 2px 10px rgba(56, 189, 248, 0.35);">
+        ✨ Informes con Voz (IA)
+      </button>
+
+      <button class="logout-btn" (click)="onLogout()">
+        Cerrar sesión
+      </button>
+    </div>
+  </header>
+
+  <main class="dashboard-content">
+    <div class="status-banner">
+      <span class="status-icon">✓</span>
+      <h2>Sesión iniciada correctamente</h2>
+    </div>
+
+    @if (canAccess('reports')) {
+    <app-analytics-panel [compact]="true" [idtenant]="analyticsTenantId()" />
+    }
+
+    <!-- Tarjeta Destacada de IA en Web -->
+    <div (click)="toggleAiModal()"
+      style="background: linear-gradient(135deg, rgba(2, 132, 199, 0.15) 0%, rgba(30, 41, 59, 0.9) 100%); border: 1.5px solid #38bdf8; border-radius: 16px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 20px rgba(0,0,0,0.25);">
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <div style="background: rgba(2, 132, 199, 0.25); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 12px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem;">
+          🎙️
+        </div>
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <h3 style="margin: 0; font-size: 1.1rem; color: #ffffff; font-weight: 700;">Informes Dinámicos con Voz (IA)</h3>
+            <span style="background: #0284c7; color: white; padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700;">Asistente IA</span>
+          </div>
+          <p style="margin: 0.25rem 0 0 0; color: #94a3b8; font-size: 0.85rem;">Consulta stock de dispositivos, compras y telemetría por comandos de voz con descarga oficial en PDF y Excel.</p>
+        </div>
+      </div>
+      <button style="background: #38bdf8; color: #0f172a; border: none; padding: 0.5rem 1rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer;">
+        Abrir Asistente ✨
+      </button>
+    </div>
+
+    <!-- Modal Interactivo del Asistente de IA -->
+    @if (showAiModal()) {
+    <div style="position: fixed; inset: 0; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(8px); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 1rem;" (click)="toggleAiModal()">
+      <div style="background: #0f172a; border: 1px solid #334155; border-radius: 20px; width: 100%; max-width: 800px; max-height: 90vh; overflow-y: auto; padding: 1.75rem; box-shadow: 0 20px 50px rgba(0,0,0,0.6);" (click)="$event.stopPropagation()">
+        
+        <!-- Header Modal -->
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; padding-bottom: 1rem; margin-bottom: 1.25rem;">
+          <div style="display: flex; align-items: center; gap: 0.6rem;">
+            <span style="font-size: 1.4rem;">✨</span>
+            <h2 style="margin: 0; font-size: 1.25rem; color: #ffffff; font-weight: 700;">Asistente de Informes Dinámicos por Voz</h2>
+          </div>
+          <button (click)="toggleAiModal()" style="background: transparent; border: none; color: #94a3b8; font-size: 1.4rem; cursor: pointer;">✕</button>
+        </div>
+
+        <!-- Sección de Entrada de Voz / Texto -->
+        <div style="background: #1e293b; border-radius: 14px; padding: 1.25rem; text-align: center; margin-bottom: 1.25rem;"
+          [style.border]="aiService.isListeningSignal() ? '2px solid #38bdf8' : '1px solid #334155'">
+          <div style="display: flex; justify-content: center; margin-bottom: 0.75rem;">
+            <button (click)="aiService.isListeningSignal() ? onStopVoice() : onStartVoice()"
+              [style.background]="aiService.isListeningSignal() ? 'linear-gradient(135deg, #ef4444, #f87171)' : 'linear-gradient(135deg, #0284c7, #38bdf8)'"
+              style="width: 64px; height: 64px; border-radius: 50%; border: 2px solid #38bdf8; color: white; font-size: 1.8rem; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);">
+              {{ aiService.isListeningSignal() ? '⏹️' : '🎙️' }}
+            </button>
+          </div>
+          <p [style.color]="aiService.isListeningSignal() ? '#38bdf8' : '#94a3b8'" style="margin: 0; font-size: 0.85rem; font-weight: 600;">
+            {{ aiService.isListeningSignal() ? 'Escuchando tu voz... Habla con claridad' : 'Haz clic en el micrófono para hablar o escribe abajo' }}
+          </p>
+
+          <!-- Input Manual -->
+          <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+            <input type="text" [(ngModel)]="queryInput" (keyup.enter)="onSubmitQuery()"
+              placeholder="Ej: ¿Cuánto stock tenemos disponible de iPhone en almacén?"
+              style="flex: 1; background: #0f172a; border: 1px solid #334155; color: white; padding: 0.6rem 1rem; border-radius: 8px; font-size: 0.85rem; outline: none;" />
+            <button (click)="onSubmitQuery()" [disabled]="aiService.isLoadingSignal()"
+              style="background: #0284c7; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer;">
+              {{ aiService.isLoadingSignal() ? 'Consultando...' : 'Consultar' }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Píldoras sugeridas -->
+        @if (!aiService.currentReportSignal() && !aiService.isLoadingSignal()) {
+        <div style="margin-bottom: 1.25rem;">
+          <p style="margin: 0 0 0.5rem 0; color: #94a3b8; font-size: 0.8rem;">O prueba una consulta sugerida:</p>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            @for (p of quickPrompts; track p) {
+              <button (click)="onSelectPrompt(p)"
+                style="background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 0.35rem 0.75rem; border-radius: 20px; font-size: 0.8rem; cursor: pointer;">
+                {{ p }}
+              </button>
+            }
+          </div>
+        </div>
+        }
+
+        <!-- Cargando -->
+        @if (aiService.isLoadingSignal()) {
+        <div style="text-align: center; padding: 2rem 1rem;">
+          <div style="font-size: 2rem; margin-bottom: 0.5rem;">⚡</div>
+          <p style="color: #38bdf8; font-weight: 600; margin: 0;">Consultando datos de tu empresa y redactando análisis con Gemini...</p>
+        </div>
+        }
+
+        <!-- Error -->
+        @if (aiService.errorMessageSignal()) {
+        <div style="background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #fca5a5; padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.85rem; margin-bottom: 1rem;">
+          ⚠️ {{ aiService.errorMessageSignal() }}
+        </div>
+        }
+
+        <!-- Criterio personalizado interpretado por el asistente -->
+        @if (aiService.currentReportSignal(); as interpreted) {
+        @if (interpreted.interpretation) {
+        <div style="background: rgba(2, 132, 199, 0.12); border: 1px solid #0284c7; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1.25rem;">
+          <span style="color: #38bdf8; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;">Consulta interpretada</span>
+          <p style="margin: 0.3rem 0 0 0; color: #e2e8f0; font-size: 0.9rem; line-height: 1.4;">{{ interpreted.interpretation }}</p>
+          @if (interpreted.suggested_followups?.length) {
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.7rem;">
+            @for (seguimiento of interpreted.suggested_followups || []; track seguimiento) {
+            <button (click)="onSelectPrompt(seguimiento)"
+              style="background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 0.3rem 0.65rem; border-radius: 20px; font-size: 0.75rem; cursor: pointer;">
+              {{ seguimiento }}
+            </button>
+            }
+          </div>
+          }
+        </div>
+        }
+        }
+
+        <!-- Resultado del Reporte de IA -->
+        @if (aiService.currentReportSignal(); as r) {
+        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+
+          <!-- Barra de Voz TTS -->
+          <div style="background: #1e293b; border-left: 4px solid #38bdf8; border-radius: 10px; padding: 1rem; display: flex; align-items: flex-start; gap: 0.75rem;">
+            <button (click)="aiService.isPlayingAudioSignal() ? aiService.stopSpeaking() : aiService.speak(r.voice_summary)"
+              style="background: rgba(2, 132, 199, 0.3); border: 1px solid #0284c7; color: #38bdf8; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">
+              {{ aiService.isPlayingAudioSignal() ? '⏸️' : '🔊' }}
+            </button>
+            <div>
+              <span style="color: #38bdf8; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">Síntesis de Voz Ejecutiva</span>
+              <p style="margin: 0.25rem 0 0 0; color: #f8fafc; font-size: 0.9rem; line-height: 1.4;">{{ r.voice_summary }}</p>
+            </div>
+          </div>
+
+          <!-- Ficha detallada del producto (36 meses) -->
+          @if (r.product_detail; as detalle) {
+          <div style="background: linear-gradient(135deg, #0c4a6e 0%, #1e293b 100%); border: 1px solid #0284c7; border-radius: 14px; padding: 1.15rem;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem;">
+              <div>
+                <span style="background: #0284c7; color: white; font-size: 0.7rem; font-weight: 800; padding: 0.2rem 0.6rem; border-radius: 20px; letter-spacing: 0.04em;">DETALLE · 36 MESES</span>
+                <h4 style="margin: 0.5rem 0 0.15rem 0; color: white; font-size: 1.05rem;">{{ detalle.producto }}</h4>
+                <span style="color: #bae6fd; font-size: 0.75rem;">{{ detalle.period_label }} · {{ detalle.desde }} → {{ detalle.hasta }}</span>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.6rem; margin-top: 1rem;">
+              @for (k of detalle.kpis; track k.label) {
+              <div style="background: rgba(15,23,42,0.65); border-radius: 9px; padding: 0.7rem;">
+                <span style="color: #94a3b8; font-size: 0.68rem; text-transform: uppercase;">{{ k.label }}</span>
+                <div [style.color]="k.color || '#38bdf8'" style="font-size: 1.05rem; font-weight: 800;">{{ k.value }}</div>
+              </div>
+              }
+            </div>
+            @if (detalle.monthly_trend.length > 0) {
+            <div style="margin-top: 1rem; color: #cbd5e1; font-size: 0.78rem;">
+              <strong>Tendencia mensual:</strong>
+              @for (p of detalle.monthly_trend; track p.mes) {
+              <span style="display: inline-block; background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 0.15rem 0.45rem; margin: 0.2rem 0.25rem 0 0;">{{ p.mes }}: {{ p.unidades }} und</span>
+              }
+            </div>
+            }
+          </div>
+          }
+
+          <!-- Botones de Descarga PDF y Excel -->
+          <div style="background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+            <div>
+              <span style="color: #94a3b8; font-size: 0.75rem; font-weight: 600;">EXPORTACIÓN OFICIAL AUDITADA</span>
+              <h4 style="margin: 0.2rem 0 0 0; color: white; font-size: 0.95rem;">Descargar Documento con Membrete</h4>
+            </div>
+            <div style="display: flex; gap: 0.6rem;">
+              <button (click)="onDownload(r.report_id, 'pdf')"
+                style="background: #dc2626; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 0.4rem; box-shadow: 0 2px 8px rgba(220, 38, 38, 0.4);">
+                📄 Descargar PDF
+              </button>
+              <button (click)="onDownload(r.report_id, 'excel')"
+                style="background: #059669; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 0.4rem; box-shadow: 0 2px 8px rgba(5, 150, 105, 0.4);">
+                📊 Exportar Excel
+              </button>
+            </div>
+          </div>
+
+          <!-- KPIs Grid -->
+          @if (r.kpis.length > 0) {
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem;">
+            @for (k of r.kpis; track k.label) {
+            <div style="background: #1e293b; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 0.85rem;">
+              <span style="color: #94a3b8; font-size: 0.75rem; text-transform: uppercase;">{{ k.label }}</span>
+              <div [style.color]="k.color || '#38bdf8'" style="font-size: 1.25rem; font-weight: 800; margin: 0.2rem 0;">{{ k.value }}</div>
+              @if (k.trend) {
+              <span style="color: #64748b; font-size: 0.7rem;">{{ k.trend }}</span>
+              }
+            </div>
+            }
+          </div>
+          }
+
+          <!-- Visualización Gráfica Interactiva -->
+          @if (r.chart && r.chart.labels && r.chart.labels.length > 0) {
+          <div style="background: #1e293b; border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 14px; padding: 1.25rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid #334155; padding-bottom: 0.6rem;">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 1.2rem;">
+                  {{ r.chart.chart_type === 'line' ? '📈' : (r.chart.chart_type === 'pie' ? '🍩' : '📊') }}
+                </span>
+                <h4 style="margin: 0; color: #ffffff; font-size: 0.95rem; font-weight: 700;">{{ r.chart.title }}</h4>
+              </div>
+              <span style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 12px; text-transform: uppercase;">
+                {{ r.chart.chart_type === 'line' ? 'Telemetría IoT' : (r.chart.chart_type === 'pie' ? 'Distribución' : 'Ranking') }}
+              </span>
+            </div>
+
+            <!-- Caso 1: Gráfico Donut / Pastel (Inventario, Garantías, Blockchain, Auditoría) -->
+            @if (r.chart.chart_type === 'pie') {
+            <div style="display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap; gap: 1.5rem;">
+              <!-- Donut SVG -->
+              <div style="position: relative; width: 140px; height: 140px; flex-shrink: 0;">
+                <svg viewBox="0 0 100 100" style="width: 100%; height: 100%; transform: rotate(-90deg);">
+                  <circle cx="50" cy="50" r="40" fill="transparent" stroke="#334155" stroke-width="12"></circle>
+                  @for (seg of getDonutSegments(r.chart); track seg.label) {
+                  <circle cx="50" cy="50" r="40" fill="transparent"
+                    [attr.stroke]="seg.color" stroke-width="12"
+                    [attr.stroke-dasharray]="seg.strokeDasharray"
+                    [attr.stroke-dashoffset]="seg.strokeDashoffset"
+                    style="transition: all 0.5s ease;"></circle>
+                  }
+                </svg>
+                <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none;">
+                  <span style="font-size: 0.62rem; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Total</span>
+                  <span style="font-size: 1.15rem; color: #ffffff; font-weight: 800;">
+                    {{ r.table_rows ? r.table_rows.length : '' }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Leyenda con porcentaje y barra -->
+              <div style="flex: 1; min-width: 250px; display: flex; flex-direction: column; gap: 0.65rem;">
+                @for (item of getChartBars(r.chart); track item.label) {
+                <div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; margin-bottom: 0.25rem;">
+                    <div style="display: flex; align-items: center; gap: 0.45rem;">
+                      <span [style.background]="item.color" style="width: 10px; height: 10px; border-radius: 50%; display: inline-block;"></span>
+                      <span style="color: #e2e8f0; font-weight: 600;">{{ item.label }}</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                      <span style="color: #94a3b8; font-size: 0.75rem;">{{ item.formatted }}</span>
+                      <span [style.color]="item.color" style="font-weight: 800; font-size: 0.82rem; min-width: 32px; text-align: right;">{{ item.pct }}%</span>
+                    </div>
+                  </div>
+                  <div style="width: 100%; height: 6px; background: #334155; border-radius: 3px; overflow: hidden;">
+                    <div [style.width.%]="item.pct" [style.background]="item.color" style="height: 100%; border-radius: 3px; transition: width 0.7s ease;"></div>
+                  </div>
+                </div>
+                }
+              </div>
+            </div>
+            }
+
+            <!-- Caso 2: Gráfico de Línea IoT (Logística y Sensores Térmicos) -->
+            @else if (r.chart.chart_type === 'line') {
+            <div style="width: 100%;">
+              <div style="height: 130px; width: 100%;">
+                <svg viewBox="0 0 500 120" preserveAspectRatio="none" style="width: 100%; height: 100%; overflow: visible;">
+                  <defs>
+                    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#10B981" stop-opacity="0.35"></stop>
+                      <stop offset="100%" stop-color="#10B981" stop-opacity="0.0"></stop>
+                    </linearGradient>
+                  </defs>
+                  <!-- Rejillas -->
+                  <line x1="20" y1="20" x2="480" y2="20" stroke="#334155" stroke-dasharray="3,3" stroke-width="1"></line>
+                  <line x1="20" y1="60" x2="480" y2="60" stroke="#334155" stroke-dasharray="3,3" stroke-width="1"></line>
+                  <line x1="20" y1="100" x2="480" y2="100" stroke="#334155" stroke-dasharray="3,3" stroke-width="1"></line>
+
+                  <!-- Área y Línea -->
+                  <path [attr.d]="getLineChartData(r.chart).area" fill="url(#lineGrad)"></path>
+                  <path [attr.d]="getLineChartData(r.chart).path" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round"></path>
+
+                  <!-- Puntos -->
+                  @for (pt of getLineChartData(r.chart).points; track pt.label) {
+                  <circle [attr.cx]="pt.x" [attr.cy]="pt.y" r="4.5" fill="#10B981" stroke="#0f172a" stroke-width="2"></circle>
+                  }
+                </svg>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 0.72rem; color: #94a3b8; overflow-x: hidden;">
+                @for (lbl of r.chart.labels.slice(0, 6); track lbl) {
+                <span style="text-overflow: ellipsis; overflow: hidden; white-space: nowrap; max-width: 80px;">{{ lbl }}</span>
+                }
+              </div>
+            </div>
+            }
+
+            <!-- Caso 3: Gráfico de Barras Horizontales (Ventas, Rentabilidad, Compras) -->
+            @else {
+            <div style="display: flex; flex-direction: column; gap: 0.7rem;">
+              @for (bar of getChartBars(r.chart); track bar.label) {
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; margin-bottom: 0.25rem;">
+                  <span style="color: #e2e8f0; font-weight: 600; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; max-width: 65%;">
+                    {{ bar.label }}
+                  </span>
+                  <span [style.color]="bar.color" style="font-weight: 800; font-size: 0.85rem;">
+                    {{ bar.formatted }}
+                  </span>
+                </div>
+                <div style="width: 100%; height: 8px; background: #334155; border-radius: 4px; overflow: hidden;">
+                  <div [style.width.%]="bar.barPct" [style.background]="bar.color"
+                    style="height: 100%; border-radius: 4px; transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 0 8px rgba(56, 189, 248, 0.3);"></div>
+                </div>
+              </div>
+              }
+            </div>
+            }
+          </div>
+          }
+
+          <!-- Análisis Ejecutivo Markdown -->
+          <div style="background: #1e293b; border-radius: 12px; padding: 1.25rem;">
+            <h4 style="margin: 0 0 0.75rem 0; color: #38bdf8; font-size: 0.95rem; font-weight: 700;">📊 Conclusiones y Análisis Estratégico</h4>
+            <div style="color: #cbd5e1; font-size: 0.88rem; line-height: 1.5; white-space: pre-wrap;">{{ r.executive_summary }}</div>
+          </div>
+
+          <!-- Tabla de Datos -->
+          @if (r.table_rows.length > 0) {
+          <div style="background: #1e293b; border-radius: 12px; padding: 1rem; overflow-x: auto;">
+            <h4 style="margin: 0 0 0.75rem 0; color: white; font-size: 0.9rem; font-weight: 700;">Registros Consolidados ({{ r.table_rows.length }})</h4>
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.8rem; text-align: left;">
+              <thead>
+                <tr style="border-bottom: 2px solid #334155; color: #38bdf8;">
+                  @for (h of r.table_headers; track h) {
+                  <th style="padding: 0.5rem 0.75rem; font-weight: 700;">{{ h }}</th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of r.table_rows; track $index) {
+                <tr style="border-bottom: 1px solid #334155; color: #e2e8f0;">
+                  @for (cell of row; track $index) {
+                  <td style="padding: 0.45rem 0.75rem;">{{ cell }}</td>
+                  }
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          }
+
+          @if (r.suggested_followups?.length) {
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            @for (seguimiento of r.suggested_followups || []; track seguimiento) {
+            <button (click)="onSelectPrompt(seguimiento)"
+              style="background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 0.35rem 0.7rem; border-radius: 20px; font-size: 0.75rem; cursor: pointer;">
+              {{ seguimiento }}
+            </button>
+            }
+          </div>
+          }
+        </div>
+        }
+      </div>
+    </div>
+    }
+
+    @if (isLoading()) {
+    <div class="loading-state">
+      Cargando información del usuario...
+    </div>
+    } @else if (currentUser()) {
+    <div class="user-card">
+      <div class="card-header">
+        <h3>Información del Usuario Autenticado</h3>
+        <span class="badge">Activo</span>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="label">Nombre completo</span>
+          <span class="value">{{ currentUser()?.nombrecompleto || (currentUser()?.first_name ? currentUser()?.first_name
+            + ' ' + currentUser()?.last_name : 'Administrador General') }}</span>
+        </div>
+
+        <div class="info-item">
+          <span class="label">Correo electrónico</span>
+          <span class="value">{{ currentUser()?.email }}</span>
+        </div>
+
+        <div class="info-item">
+          <span class="label">Empresa (Tenant)</span>
+          <span class="value">{{ currentUser()?.tenant?.nombre || currentUser()?.tenant?.name }}</span>
+        </div>
+
+        <div class="info-item">
+          <span class="label">NIT / Razón Social</span>
+          <span class="value code-slug">{{ currentUser()?.tenant?.nit }} - {{ currentUser()?.tenant?.razonsocial
+            }}</span>
+        </div>
+
+        <div class="info-item">
+          <span class="label">Rol en la empresa</span>
+          <span class="value" style="display: flex; gap: 0.35rem; flex-wrap: wrap; margin-top: 0.25rem;">
+            @for (r of currentUser()?.roles; track r) {
+              <span style="background: #0284c7; color: white; padding: 0.2rem 0.55rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600;">
+                🛡️ {{ r }}
+              </span>
+            } @empty {
+              <span style="color: #94a3b8; font-size: 0.85rem;">Sin rol asignado</span>
+            }
+          </span>
+        </div>
+
+        <div class="info-item full-width">
+          <span class="label">ID Usuario</span>
+          <span class="value code-id">#{{ currentUser()?.idusuario || currentUser()?.id }}</span>
+        </div>
+      </div>
+    </div>
+    }
+  </main>
+</div>

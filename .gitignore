@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.env
+
+# Node / Angular
+node_modules/
+.angular/
+dist/
+tmp/
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+*.log
+*.docx
+cu_occurrences.txt
+extracted_*.txt
+sprint2_full_text.txt
+!requirements.txt
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Backups
+backups/
+*.json.gz
+
+# Binaries
+stripe_bin/
+*.exe
