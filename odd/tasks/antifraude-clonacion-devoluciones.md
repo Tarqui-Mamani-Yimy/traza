@@ -57,3 +57,4 @@ Branch: `feature/antifraude-clonacion-devoluciones` · Delivery: ask-on-risk · 
 - L9 native review (risk, resilience) on deploy slice 2dc646b..d7edcc0: consent granted, approved and acknowledged (review-b96621b917d336bd). Advisories: origin reachable from any CloudFront distribution (add secret origin header), PGPASSWORD on docker CLI in restore.sh, no rollback in deploy.sh, DB password not URL-encoded, restore errors swallowed.
 - L10 (2026-12-08) user: "si, quiero que dejes poblado para hacer mis propias pruebas" → T6-T8.
 - L11 E2E: ad-hoc 14/14 on clean local DB; repo suite 10/10 local, 9/9 on AWS (scan excluded so real units are not flagged). Seed reset verified idempotent and restores non-demo units flagged by a scan. Demo data reseeded on local + AWS after the runs. Pre-existing: protected routes redirect to /dashboard on direct load/F5.
+- L12 RDD assess 54de85a..HEAD (2e3ea29, 7ef7430, docs): medium, review_due=false (under_budget); no native review started.
