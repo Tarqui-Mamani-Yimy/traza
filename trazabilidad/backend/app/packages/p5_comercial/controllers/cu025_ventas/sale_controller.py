@@ -19,7 +19,7 @@ from app.packages.p5_comercial.models.cu025_ventas.venta import Venta, VentaDeta
 from app.packages.p5_comercial.models.cu026_asignacion_unidades_venta.venta_unidad import VentaUnidad
 from app.packages.p5_comercial.models.cu027_pagos.pago import Pago
 from app.packages.p5_comercial.views.cu025_ventas.sale_views import (
-    CreateVentaRequest, UpdateVentaEstadoRequest, VentaResponse, VentaListResponse,
+    CreateVentaRequest, UpdateVentaEstadoRequest, VentaResponse, VentaListResponse, codigo_venta,
 )
 from app.packages.p5_comercial.views.cu026_asignacion_unidades_venta.sale_unit_views import AssignUnitsRequest
 from app.services.sales_notarization_service import sales_notarization_service
@@ -80,6 +80,8 @@ class SaleController:
 
         return VentaResponse(
             idventa=venta.idventa,
+            codigo=codigo_venta(venta.idventa),
+            numerofactura=venta.numerofactura,
             idtenant=venta.idtenant,
             idcliente=venta.idcliente,
             clientenombre=cliente,
@@ -134,6 +136,19 @@ class SaleController:
         if not cliente:
             raise HTTPException(status_code=404, detail="El cliente no existe en su empresa.")
 
+        numerofactura = (body.numerofactura or "").strip() or None
+        if numerofactura:
+            existe = db.execute(
+                select(Venta.idventa).where(
+                    Venta.idtenant == tenant_id,
+                    func.lower(Venta.numerofactura) == numerofactura.lower(),
+                )
+            ).first()
+            if existe:
+                raise HTTPException(
+                    status_code=409, detail="Ya existe una venta con ese número de factura."
+                )
+
         total = Decimal("0")
         for detalle in body.detalles:
             total += Decimal(str(detalle.preciounitario)) * detalle.cantidad
@@ -141,6 +156,7 @@ class SaleController:
         venta = Venta(
             idtenant=tenant_id, idcliente=body.idcliente,
             fechaventa=get_bolivia_now(), total=total, estado="pendiente",
+            numerofactura=numerofactura,
         )
         db.add(venta)
         db.flush()

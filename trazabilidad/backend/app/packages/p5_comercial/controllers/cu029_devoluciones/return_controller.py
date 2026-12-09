@@ -20,6 +20,9 @@ from app.packages.p5_comercial.models.cu029_devoluciones.devolucion import (
     Devolucion, MOTIVO_DEVOLUCION_ENUM, ESTADO_DEVOLUCION_ENUM,
 )
 from app.packages.p5_comercial.models.cu030_asignacion_devolucion.devolucion_unidad import DevolucionUnidad
+from app.packages.p5_comercial.models.cu041_verificacion_devolucion.return_verification import (
+    VerificacionDevolucion,
+)
 from app.packages.p5_comercial.views.cu029_devoluciones.return_views import (
     CreateDevolucionRequest, UpdateDevolucionEstadoRequest, DevolucionResponse, DevolucionListResponse,
 )
@@ -83,6 +86,30 @@ class ReturnController:
         ).scalars().all()
 
     @staticmethod
+    def _assert_verificacion_antifraude(db: Session, tenant_id: int, idventa: int,
+                                        ids_unidad: List[int]) -> None:
+        """CU-041: every returned unit needs a successful latest anti-fraud verification."""
+        for idunidad in ids_unidad:
+            ultima = db.execute(
+                select(VerificacionDevolucion.coincide).where(
+                    VerificacionDevolucion.idtenant == tenant_id,
+                    VerificacionDevolucion.idventa == idventa,
+                    VerificacionDevolucion.idunidad == idunidad,
+                ).order_by(VerificacionDevolucion.idverificacion.desc()).limit(1)
+            ).scalar_one_or_none()
+            if ultima is not True:
+                serie = db.execute(
+                    select(UnidadProducto.numeroserie).where(UnidadProducto.idunidad == idunidad)
+                ).scalar_one_or_none()
+                raise HTTPException(
+                    status_code=409,
+                    detail=(
+                        f"Aprobación bloqueada: la unidad {serie or idunidad} no tiene "
+                        "una verificación antifraude exitosa."
+                    ),
+                )
+
+    @staticmethod
     def list_devoluciones(db: Session, user: User, estado: Optional[str],
                           skip: int, limit: int) -> DevolucionListResponse:
         tenant_id = resolve_tenant_id(db, user)
@@ -141,13 +168,14 @@ class ReturnController:
         if estado not in _ESTADOS:
             raise HTTPException(status_code=400, detail=f"Estado inválido: {estado}.")
         dev = ReturnController._get_devolucion(db, tenant_id, iddevolucion)
-        dev.estado = estado
         if estado in ("aprobada", "procesada"):
             ids = db.execute(
                 select(DevolucionUnidad.idunidad).where(
                     DevolucionUnidad.iddevolucion == iddevolucion
                 )
             ).scalars().all()
+            ReturnController._assert_verificacion_antifraude(db, tenant_id, dev.idventa, ids)
+            dev.estado = estado
             unidades = unit_availability_service.lock_units(db, tenant_id, ids)
             unit_availability_service.mark_returned(unidades)
             venta = db.execute(
@@ -155,6 +183,7 @@ class ReturnController:
             ).scalar_one_or_none()
             if venta:
                 venta.estado = "devuelta"
+        dev.estado = estado
         ReturnController._bitacora(
             db, user, tenant_id, f"CAMBIAR_ESTADO_DEVOLUCION_{estado.upper()}",
             iddevolucion, get_client_ip(request),

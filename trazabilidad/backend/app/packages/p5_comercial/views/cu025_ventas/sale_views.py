@@ -5,6 +5,11 @@ from typing import List, Optional
 from pydantic import BaseModel, ConfigDict, Field
 
 
+def codigo_venta(idventa: int) -> str:
+    """Human-readable sale code derived from the sale id (e.g. V-000123)."""
+    return f"V-{idventa:06d}"
+
+
 class VentaDetalleItem(BaseModel):
     idvariante: int
     cantidad: int = Field(gt=0)
@@ -16,6 +21,7 @@ class CreateVentaRequest(BaseModel):
     idcliente: int
     detalles: List[VentaDetalleItem] = Field(..., min_length=1)
     observacion: Optional[str] = Field(None, max_length=500)
+    numerofactura: Optional[str] = Field(None, max_length=40)
 
 
 class UpdateVentaEstadoRequest(BaseModel):
@@ -43,6 +49,8 @@ class VentaDetalleResponse(BaseModel):
 
 class VentaResponse(BaseModel):
     idventa: int
+    codigo: Optional[str] = None
+    numerofactura: Optional[str] = None
     idtenant: int
     idcliente: int
     clientenombre: Optional[str] = None

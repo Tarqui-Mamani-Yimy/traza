@@ -4,7 +4,8 @@ import { Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import {
   Devolucion, DevolucionListResponse, CreateDevolucionRequest, UpdateEstadoRequest,
-  Garantia, GarantiaListResponse, CreateGarantiaRequest
+  Garantia, GarantiaListResponse, CreateGarantiaRequest,
+  VentaBusqueda, VerificarDevolucionRequest, VerificacionResultado
 } from '../../models/sprint4.model';
 
 @Injectable({ providedIn: 'root' })
@@ -12,6 +13,7 @@ export class AfterSalesService {
   private http = inject(HttpClient);
   private returnsUrl = `${environment.apiUrl}/returns`;
   private warrantiesUrl = `${environment.apiUrl}/warranties`;
+  private verificationUrl = `${environment.apiUrl}/return-verification`;
 
   devolucionesSignal = signal<Devolucion[]>([]);
   garantiasSignal = signal<Garantia[]>([]);
@@ -41,6 +43,14 @@ export class AfterSalesService {
 
   removeReturnUnit(id: number, idunidad: number): Observable<Devolucion> {
     return this.http.delete<Devolucion>(`${this.returnsUrl}/${id}/units/${idunidad}`);
+  }
+
+  searchSaleForReturn(q: string): Observable<VentaBusqueda> {
+    return this.http.get<VentaBusqueda>(`${this.verificationUrl}/sales`, { params: new HttpParams().set('q', q) });
+  }
+
+  verifyReturnedDevice(body: VerificarDevolucionRequest): Observable<VerificacionResultado> {
+    return this.http.post<VerificacionResultado>(this.verificationUrl, body);
   }
 
   getGarantias(idunidad?: number): Observable<GarantiaListResponse> {

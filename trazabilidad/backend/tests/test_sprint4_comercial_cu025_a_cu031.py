@@ -201,6 +201,13 @@ def test_devolucion_valida_unidades_y_aprueba(client, db_session, setup_test_dat
     assert resp.status_code == 201, resp.text
     iddev = resp.json()["iddevolucion"]
 
+    # CU-041: approval requires a successful anti-fraud verification of the returned unit.
+    verif = client.post("/api/v1/return-verification", json={
+        "idventa": creada["idventa"], "idunidad": unidades[0].idunidad,
+        "numeroserie": unidades[0].numeroserie, "iddevolucion": iddev,
+    }, headers=auth_headers)
+    assert verif.status_code == 200 and verif.json()["coincide"] is True, verif.text
+
     aprobada = client.patch(
         f"/api/v1/returns/{iddev}/estado", json={"estado": "aprobada"}, headers=auth_headers
     )

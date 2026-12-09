@@ -6,6 +6,7 @@ from app.packages.p5_comercial.controllers.cu028_historial_consumidor.consumer_h
 from app.packages.p5_comercial.controllers.cu029_devoluciones.return_controller import router as return_router
 from app.packages.p5_comercial.controllers.cu030_asignacion_devolucion.return_unit_controller import router as return_unit_router
 from app.packages.p5_comercial.controllers.cu031_garantias.warranty_controller import router as warranty_router
+from app.packages.p5_comercial.controllers.cu041_verificacion_devolucion.verification_controller import router as return_verification_router
 
 router = APIRouter()
 
@@ -17,3 +18,4 @@ router.include_router(consumer_history_router)
 router.include_router(return_router)
 router.include_router(return_unit_router)
 router.include_router(warranty_router)
+router.include_router(return_verification_router)

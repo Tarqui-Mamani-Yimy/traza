@@ -328,3 +328,42 @@ export interface EnviarNotificacionRequest {
   contenido: string;
   enlaceaccion?: string | null;
 }
+
+// CU-041: anti-fraud return verification
+export interface UnidadVendida {
+  idunidad: number;
+  numeroserie: string;
+  imei1: string | null;
+  imei2: string | null;
+  eid: string | null;
+  uuidpublico: string;
+  variante: string | null;
+  estado: string | null;
+}
+
+export interface VentaBusqueda {
+  idventa: number;
+  codigo: string;
+  numerofactura: string | null;
+  fechaventa: string;
+  estado: string;
+  total: number | string;
+  clientenombre: string | null;
+  unidades: UnidadVendida[];
+}
+
+export interface VerificarDevolucionRequest {
+  idventa: number;
+  idunidad: number;
+  numeroserie: string;
+  imei?: string | null;
+  iddevolucion?: number | null;
+}
+
+export interface VerificacionResultado {
+  idverificacion: number;
+  coincide: boolean;
+  puede_continuar: boolean;
+  detalle: string;
+  idalerta: number | null;
+}

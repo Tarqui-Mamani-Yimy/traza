@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AfterSalesService } from '../services/after-sales.service';
-import { Devolucion, Garantia } from '../../models/sprint4.model';
+import { Devolucion, Garantia, UnidadVendida, VentaBusqueda, VerificacionResultado } from '../../models/sprint4.model';
 
 @Component({
   selector: 'app-after-sales-management',
@@ -19,7 +19,7 @@ export class AfterSalesManagementController implements OnInit {
   garantias = this.service.garantiasSignal;
   isLoading = this.service.loadingSignal;
 
-  activeTab = signal<'devoluciones' | 'garantias'>('devoluciones');
+  activeTab = signal<'devoluciones' | 'garantias' | 'verificacion'>('devoluciones');
   errorMessage = signal<string | null>(null);
   successMessage = signal<string | null>(null);
 
@@ -44,7 +44,62 @@ export class AfterSalesManagementController implements OnInit {
     this.service.getGarantias(this.filtroIdUnidad ?? undefined).subscribe({ error: e => this.fail(e) });
   }
 
-  setTab(tab: 'devoluciones' | 'garantias'): void { this.activeTab.set(tab); }
+  setTab(tab: 'devoluciones' | 'garantias' | 'verificacion'): void { this.activeTab.set(tab); }
+
+  // CU-041: anti-fraud verification of the returned device
+  searchQuery = '';
+  ventaBusqueda = signal<VentaBusqueda | null>(null);
+  unidadSeleccionada = signal<UnidadVendida | null>(null);
+  verifSerie = '';
+  verifImei = '';
+  verifResultado = signal<VerificacionResultado | null>(null);
+  verifLoading = signal(false);
+
+  onSearchSale(): void {
+    const q = this.searchQuery.trim();
+    if (!q) return;
+    this.ventaBusqueda.set(null);
+    this.unidadSeleccionada.set(null);
+    this.verifResultado.set(null);
+    this.service.searchSaleForReturn(q).subscribe({
+      next: v => { this.ventaBusqueda.set(v); this.errorMessage.set(null); },
+      error: e => this.fail(e)
+    });
+  }
+
+  selectUnidad(u: UnidadVendida): void {
+    this.unidadSeleccionada.set(u);
+    this.verifSerie = '';
+    this.verifImei = '';
+    this.verifResultado.set(null);
+  }
+
+  onVerify(): void {
+    const venta = this.ventaBusqueda();
+    const unidad = this.unidadSeleccionada();
+    if (!venta || !unidad || !this.verifSerie.trim() || this.verifLoading()) return;
+    this.verifLoading.set(true);
+    this.service.verifyReturnedDevice({
+      idventa: venta.idventa,
+      idunidad: unidad.idunidad,
+      numeroserie: this.verifSerie.trim(),
+      imei: this.verifImei.trim() || null
+    }).subscribe({
+      next: r => { this.verifResultado.set(r); this.verifLoading.set(false); this.errorMessage.set(null); },
+      error: e => { this.verifLoading.set(false); this.fail(e); }
+    });
+  }
+
+  /** Preselects the verified sale/unit in the return creation form. */
+  continueReturn(): void {
+    const venta = this.ventaBusqueda();
+    const unidad = this.unidadSeleccionada();
+    if (!venta || !unidad) return;
+    this.returnForm.idventa = venta.idventa;
+    this.returnForm.unidadesCsv = String(unidad.idunidad);
+    this.activeTab.set('devoluciones');
+    this.isReturnOpen.set(true);
+  }
 
   private fail(e: any): void { this.errorMessage.set(e?.error?.detail ?? 'No se pudo completar la operación'); }
   private ok(msg: string): void { this.successMessage.set(msg); this.errorMessage.set(null); }

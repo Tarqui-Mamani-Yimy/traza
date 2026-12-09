@@ -14,6 +14,7 @@
     <div class="tabs">
       <button [class.active]="activeTab() === 'devoluciones'" (click)="setTab('devoluciones')">Devoluciones (CU-029/030)</button>
       <button [class.active]="activeTab() === 'garantias'" (click)="setTab('garantias')">Garantías (CU-031)</button>
+      <button [class.active]="activeTab() === 'verificacion'" (click)="setTab('verificacion')">Verificación antifraude (CU-041)</button>
     </div>
 
     @if (activeTab() === 'devoluciones') {
@@ -53,6 +54,67 @@
           </div>
         } @empty { <p class="muted">No hay devoluciones registradas.</p> }
       </div>
+    }
+
+    @if (activeTab() === 'verificacion') {
+      <div class="filter-bar">
+        <label>Código de venta o N° de factura
+          <input type="text" [(ngModel)]="searchQuery" name="searchQuery" autofocus
+                 placeholder="V-000123 o N° de factura" (keydown.enter)="onSearchSale()" />
+        </label>
+        <button class="btn-primary" (click)="onSearchSale()">Buscar venta</button>
+      </div>
+
+      @if (ventaBusqueda(); as v) {
+        <div class="card">
+          <div class="card-head">
+            <strong>Venta {{ v.codigo }}{{ v.numerofactura ? ' · Factura ' + v.numerofactura : '' }}</strong>
+            <span class="badge" [ngClass]="'estado-' + v.estado">{{ v.estado }}</span>
+          </div>
+          <p class="muted">{{ v.fechaventa }} · Cliente: {{ v.clientenombre || '—' }} · Total: {{ v.total }}</p>
+          <p class="muted">Seleccione el dispositivo vendido que se está devolviendo:</p>
+          @for (u of v.unidades; track u.idunidad) {
+            <div class="card-foot">
+              <span>
+                <strong>{{ u.variante }}</strong> · S/N {{ u.numeroserie }}
+                @if (u.imei1) { · IMEI {{ u.imei1 }} }
+                @if (u.imei2) { · IMEI2 {{ u.imei2 }} }
+                @if (u.eid) { · EID {{ u.eid }} }
+              </span>
+              <button class="btn-small" (click)="selectUnidad(u)">Verificar</button>
+            </div>
+          } @empty { <p class="muted">La venta no tiene unidades asignadas.</p> }
+        </div>
+      }
+
+      @if (unidadSeleccionada(); as sel) {
+        <div class="card">
+          <div class="card-head"><strong>Escanear o ingresar los identificadores del dispositivo devuelto</strong></div>
+          <div class="filter-bar">
+            <label>N° de serie
+              <input type="text" [(ngModel)]="verifSerie" name="verifSerie" autofocus (keydown.enter)="onVerify()" />
+            </label>
+            <label>IMEI
+              <input type="text" [(ngModel)]="verifImei" name="verifImei" (keydown.enter)="onVerify()" />
+            </label>
+            <button class="btn-primary" [disabled]="verifLoading() || !verifSerie.trim()" (click)="onVerify()">Verificar</button>
+          </div>
+
+          @if (verifResultado(); as r) {
+            @if (r.coincide) {
+              <div class="alert-success">
+                <strong>Coincide: puede continuar con la devolución.</strong> {{ r.detalle }}
+                <button class="btn-small" (click)="continueReturn()">Continuar con la devolución</button>
+              </div>
+            } @else {
+              <div class="alert-error">
+                <strong>No coincide: aprobación bloqueada, alerta generada{{ r.idalerta ? ' (#' + r.idalerta + ')' : '' }}.</strong>
+                {{ r.detalle }}
+              </div>
+            }
+          }
+        </div>
+      }
     }
 
     @if (activeTab() === 'garantias') {
