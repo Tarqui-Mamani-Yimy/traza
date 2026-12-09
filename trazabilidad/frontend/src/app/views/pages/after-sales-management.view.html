@@ -45,7 +45,7 @@
             <div class="card-foot">
               <button class="btn-small" (click)="openAssign(d)">Asignar unidades (CU-030)</button>
               <label>Cambiar estado
-                <select #de (change)="onEstado(d.iddevolucion, de.value)">
+                <select #de (change)="onEstado(d.iddevolucion, de.value); de.value = ''">
                   <option value="">Seleccionar…</option>
                   @for (e of estadosDev; track e) { <option [value]="e">{{ e }}</option> }
                 </select>

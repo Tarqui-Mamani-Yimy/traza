@@ -4,7 +4,6 @@ from typing import List, Optional, Tuple
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
-from app.controllers.shared import get_bolivia_now
 from app.models.cu015_unidades_producto.unit import UnidadProducto
 from app.models.cu021_eventos_transporte.transport_event import Alerta, EventoUnidad
 from app.packages.p4_trazabilidad.models.cu040_deteccion_clonacion.clone_review import RevisionClonacion
@@ -67,6 +66,9 @@ def detect_clones_for_unit(db: Session, unit: UnidadProducto, user_id: Optional[
 
     Flushes only; the caller owns the commit.
     """
+    # Imported lazily: app.controllers imports this module through unit_controller.
+    from app.controllers.shared import get_bolivia_now
+
     created: List[RevisionClonacion] = []
     for tipo, valor in unit_identifiers(unit):
         matches = find_matching_units(db, unit, tipo, valor)
