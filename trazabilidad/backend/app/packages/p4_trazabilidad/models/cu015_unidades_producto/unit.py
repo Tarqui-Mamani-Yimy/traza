@@ -12,6 +12,7 @@ ESTADO_UNIDAD_ENUM = Enum(
     'en_transito',
     'devuelto',
     'retirado',
+    'en_revision',
     name='estado_unidad_enum',
     create_type=False
 )

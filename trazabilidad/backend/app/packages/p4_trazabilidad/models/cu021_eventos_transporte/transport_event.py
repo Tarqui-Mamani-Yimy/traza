@@ -39,6 +39,8 @@ TIPO_ALERTA_ENUM = Enum(
     'vencimiento_garantia',
     'fraude_autenticidad',
     'inconsistencia_cadena',
+    'clonacion_dispositivo',
+    'fraude_devolucion',
     name='tipo_alerta_enum',
     create_type=False
 )

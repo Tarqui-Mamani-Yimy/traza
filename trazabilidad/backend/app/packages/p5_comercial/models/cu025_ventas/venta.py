@@ -28,6 +28,8 @@ class Venta(Base):
     fechaventa: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
     total: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False)
     estado: Mapped[str] = mapped_column(ESTADO_VENTA_ENUM, default="pendiente")
+    # CU-041: optional invoice number used to look up the sale on returns.
+    numerofactura: Mapped[Optional[str]] = mapped_column(String(40), nullable=True)
 
     tenant = relationship("Tenant")
     cliente = relationship("ActorCadena")

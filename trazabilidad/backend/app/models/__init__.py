@@ -53,6 +53,9 @@ from app.packages.p8_suscripciones.models.cu039_facturacion.factura import (
     Factura, FacturaDetalle, Cobro,
 )
 
+from app.packages.p4_trazabilidad.models.cu040_deteccion_clonacion.clone_review import RevisionClonacion
+from app.packages.p5_comercial.models.cu041_verificacion_devolucion.return_verification import VerificacionDevolucion
+
 __all__ = [
     "Tenant",
     "TenantBackup",
@@ -110,4 +113,6 @@ __all__ = [
     "Factura",
     "FacturaDetalle",
     "Cobro",
+    "RevisionClonacion",
+    "VerificacionDevolucion",
 ]
