@@ -30,13 +30,19 @@ Branch: `feature/antifraude-clonacion-devoluciones` · Delivery: ask-on-risk · 
 - S14 Deploy to AWS after both features ("una vez terminado esto quiero que hagas el despliegue en aws"), with help from `agy` (Neon model). Needs account/region/service authorization.
 
 ## Tasks
-- [ ] T1 S3,S4,S7,S12,S13 foundation: migration (enum values, `venta.numerofactura`, `revisionclonacion`, `verificaciondevolucion`) + models — inline
-- [ ] T2 S1-S6 clone detection backend + web page — delegated (parallel writer, disjoint surface)
-- [ ] T3 S7-S13 return verification backend + web — delegated (parallel writer, disjoint surface)
-- [ ] T4 docs (HANDOFF, CURRENT_STATE, NEXT_STEPS, USE_CASES_MAP, ADR) — inline
-- [ ] T5 S14 AWS deployment — pending user authorization
+- [x] T1 S3,S4,S7,S12,S13 foundation: migration + models — inline — 0bc06e4
+- [x] T2 S1-S6 clone detection backend + web page — delegated (parallel writer) — 7317e93, fix 2c2d2cd
+- [x] T3 S7-S13 return verification backend + web — delegated (parallel writer) — d5df1f7
+- [x] T4 docs (HANDOFF, CURRENT_STATE, NEXT_STEPS, USE_CASES_MAP, ADR-017/018) — inline — d7edcc0
+- [x] T5 S14 AWS deployment (EC2 + RDS + S3/CloudFront) — inline — 2dc646b; live at https://d1h2syuzohtixp.cloudfront.net
 
 ## Log
 - L1 (2026-12-08) user request: "PRIMERO: Detección inteligente de dispositivos clonados y SEGUNDO:Sistema antifraude en devoluciones, ademas de que me pasaron lo siguiente, como HU pero desordenado, puedes filtrarlo por favor [HU texts quoted in Specs] ... una vez terminado esto quiero que hagas el despliegue en aws, en donde te abri un compañero en el que te puedes apoyar es agy con el modelo de Neon, ayudate con el"
 - L2 baseline: local DB restored from `docs/informes/supabase_dump_completo.sql` into docker `traza-db` (127.0.0.1:5435); 252 passed. Existing data has 4 duplicated IMEIs (useful for scan demo).
 - L3 route: T2/T3 are independent units with disjoint surfaces (P4 vs P5, separate frontend pages), launched in parallel after T1 foundation.
+- L4 T1 done: commit 0bc06e4; migration d4e5f6a7b8c9 applied locally; suite 252 passed. Repo files are CRLF.
+- L5 (2026-12-08) user decisions for S14: architecture "EC2 + RDS (Recommended)" (backend Docker on EC2, PostgreSQL on RDS restored from dump, frontend on S3 + CloudFront); credentials "Sí, us-east-1" (existing local AWS credentials, account 238391222527, IAM user agente-despliegues). Account already has unrelated EC2 i-06a55ec56a5bdde65 and RDS uml-db: do not touch them.
+- L6 seam check: 278 passed + `ng build` OK. Independent verifier: S1-S13 PASS, migration up/down/up on isolated DB with unchanged counts, 9 probes passed.
+- L7 native review (risk, reliability) on 0bc06e4..7317e93: consent granted; R3-001 CRITICAL (resolved reviews reopened by later scans) fixed with RED/GREEN regression test in 2c2d2cd (280 passed); targeted validation approved; acknowledged (review-534ff19089e04195). 8 non-blocking warnings left as follow-ups.
+- L8 AWS: RDS traza-db restored (7697 units) + migration applied; EC2 i-087eba42d44288160 via SSM; CloudFront E33FBHZPV5A2Y7. Smoke: /health 200 db connected, SPA routes 200, API 401 without token, login + clone reviews + sale search OK, HTTP->HTTPS 301, direct EC2 blocked. agy (gemini-4-neon-high) reviewed deploy requirements (env vars, prod apiUrl, .dockerignore, health/debug endpoints).
+- L9 native review (risk, resilience) on deploy slice 2dc646b..d7edcc0: consent granted, approved and acknowledged (review-b96621b917d336bd). Advisories: origin reachable from any CloudFront distribution (add secret origin header), PGPASSWORD on docker CLI in restore.sh, no rollback in deploy.sh, DB password not URL-encoded, restore errors swallowed.
