@@ -77,9 +77,10 @@ def detect_clones_for_unit(db: Session, unit: UnidadProducto, user_id: Optional[
                 RevisionClonacion.idunidad == unit.idunidad,
                 RevisionClonacion.tipoidentificador == tipo,
                 RevisionClonacion.valoridentificador == valor,
-                RevisionClonacion.estado == "pendiente",
             )
         ).first()
+        # Any review (pending or resolved) is final for this identifier value: a
+        # resolved outcome must not be reopened by later scans, checks or edits.
         if existing:
             continue
 

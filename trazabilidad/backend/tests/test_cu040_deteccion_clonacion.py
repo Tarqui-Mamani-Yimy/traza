@@ -4,7 +4,8 @@ import time
 import uuid as uuid_lib
 from pathlib import Path
 
-from sqlalchemy import select
+import pytest
+from sqlalchemy import func, select
 
 sys.path.insert(0, str(Path(__file__).parent))
 
@@ -267,6 +268,32 @@ def test_resolver_clon_confirmado_retira_unidad(client, db_session, setup_test_d
     db_session.expire_all()
     assert db_session.get(UnidadProducto, idu).estado == "retirado"
     assert db_session.get(RevisionClonacion, idrev).estado == "clon_confirmado"
+
+
+@pytest.mark.parametrize("resultado,estado_final", [("descartado", "disponible"), ("clon_confirmado", "retirado")])
+def test_revision_resuelta_no_se_reabre_en_nuevos_chequeos(client, db_session, setup_test_data, auth_headers,
+                                                         resultado, estado_final):
+    # Regression (review R3-001): a resolved review is final for that identifier value.
+    t1 = setup_test_data["tenant1"]
+    idu, idrev = _nueva_revision(client, db_session, t1, auth_headers)
+    resp = client.patch(f"/api/v1/clone-detection/reviews/{idrev}",
+                        json={"resultado": resultado, "observacion": "Revisado por admin"},
+                        headers=auth_headers)
+    assert resp.status_code == 200, resp.text
+
+    check = client.post(f"/api/v1/clone-detection/units/{idu}/check", headers=auth_headers)
+    assert check.status_code == 200, check.text
+    scan = client.post("/api/v1/clone-detection/scan", headers=auth_headers)
+    assert scan.status_code == 200, scan.text
+
+    db_session.expire_all()
+    assert db_session.get(UnidadProducto, idu).estado == estado_final
+    revs = _revisiones(db_session, idu)
+    assert [r.idrevision for r in revs] == [idrev]
+    assert db_session.execute(
+        select(func.count()).select_from(Alerta).where(
+            Alerta.idunidad == idu, Alerta.tipoalerta == "clonacion_dispositivo")
+    ).scalar_one() == 1
 
 
 def test_otro_tenant_recibe_404_en_detalle_y_resolucion(client, db_session, setup_test_data, auth_headers):
