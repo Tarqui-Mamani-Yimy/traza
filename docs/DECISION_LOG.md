@@ -297,3 +297,12 @@ Este documento registra cronológicamente las decisiones arquitectónicas fundam
 * **Consecuencias:**
   * *Positivas:* Cumplimiento estricto del modelo Zero-Trust y segregación absoluta entre Plano de Control SaaS y Plano de Datos privado de las empresas importadoras.
   * *Validación Automatizada:* La suite completa del backend alcanza **245 pruebas 100% en verde (0 fallos, 0 errores)**, incluyendo los 11 tests de seguridad dedicados de `tests/test_prompt9_security_verification.py`.
+
+### ADR-017: Antifraude por Identificadores Duplicados y Verificación de Devoluciones (CU-040 / CU-041)
+* **Contexto:** se requiere detectar dispositivos clonados y evitar devoluciones con un equipo distinto al vendido.
+* **Decisión:** la detección compara serie, IMEI1/2 y EID contra **todas** las empresas, pero solo expone conteos de otras empresas (aislamiento ADR-001). La unidad sospechosa pasa a `en_revision`, lo que la excluye de la venta (que exige `disponible`). Una revisión resuelta es definitiva para ese valor de identificador. La aprobación/procesamiento de devoluciones exige la última verificación exitosa por unidad (409 en caso contrario). `venta.numerofactura` se añade como columna opcional, sin backfill; el código de venta se deriva de `idventa` (`V-000123`).
+* **Consecuencias:** se modifica el contrato de `PATCH /returns/{id}/estado`; los clientes deben verificar antes de aprobar. Los valores de enum añadidos no se eliminan en el downgrade.
+
+### ADR-018: Despliegue en AWS con EC2 + RDS + S3/CloudFront
+* **Decisión:** CloudFront como único origen HTTPS: `/*` desde S3 privado (OAC) con función de reescritura SPA, `/api/*` y `/health` hacia una EC2 t3.micro con Docker (puerto 80 abierto solo al prefix list de CloudFront). PostgreSQL 17 en RDS privada. Secretos en SSM Parameter Store, administración por SSM (sin SSH). El frontend de producción usa `apiUrl: '/api/v1'`.
+* **Consecuencias:** sin dominio propio el certificado es el de `*.cloudfront.net`; el backend recibe HTTP desde CloudFront.

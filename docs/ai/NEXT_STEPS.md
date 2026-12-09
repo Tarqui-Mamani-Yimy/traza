@@ -7,6 +7,12 @@
 
 ---
 
+## 0. Pendientes tras la sesión 2026-12-08 (Antifraude + AWS)
+1. Cargar en SSM las claves opcionales de producción si se usan (Gemini, SMTP, Stripe, Blockchain) y extender `/opt/traza/deploy.sh`.
+2. Revisar advertencias no bloqueantes de la revisión nativa: unidades con varias revisiones pendientes al confirmar un clon, devoluciones sin unidades que pasan la verificación vacía, `en_revision` fuera de `ESTADOS_PERMITIDOS` en `unit_state_service.py`.
+3. App móvil: llevar la verificación antifraude (CU-041) a Flutter con escaneo por cámara.
+4. Considerar dominio propio + certificado ACM para CloudFront y endurecer `/health` (503 sin detalle del error) y `/api/v1/debug/force-500`.
+
 ## 1. Contexto Operativo Inmediato
 
 Se ha completado en su totalidad la implementación y verificación de **Sprint 5**:

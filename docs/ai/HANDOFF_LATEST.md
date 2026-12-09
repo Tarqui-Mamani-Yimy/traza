@@ -2,11 +2,27 @@
 
 > **Documento:** Pase de Posta Inmediato entre Sesiones de Agentes de IA  
 > **Ubicación:** `docs/ai/HANDOFF_LATEST.md`  
-> **Fecha / Sesión:** 2026-11-23  
+> **Fecha / Sesión:** 2026-12-08  
 > **Sprint Activo:** Sprint 5 (Seguridad, Hardening, Auditoría y Robusteza Multi-Tenant)  
 > **Estado Técnico:** **Base de Datos Migrada y Poblada al 100% en Supabase Cloud (`vwonuktrcpnyoknrzrfs`) con 38,386 registros | Backend FastAPI conectado a la nube | Sincronizado en origin/Rafael y rafael-personal/Rafael** | Servidores Activos (FastAPI :8000, Angular :4200)
 
 ---
+
+## 0. Sesión actual (2026-12-08): Antifraude (CU-040 Clonados, CU-041 Devoluciones) y Despliegue en AWS
+
+**Petición:** implementar "Detección inteligente de dispositivos clonados" y "Sistema antifraude en devoluciones" (HU filtradas en `odd/tasks/antifraude-clonacion-devoluciones.md`) y desplegar en AWS.
+
+### Implementado (rama `feature/antifraude-clonacion-devoluciones`)
+* **Migración `d4e5f6a7b8c9`:** tipos de alerta `clonacion_dispositivo` y `fraude_devolucion`, estado de unidad `en_revision`, columna opcional `venta.numerofactura`, tablas `revisionclonacion` y `verificaciondevolucion`.
+* **CU-040 (P4) `/api/v1/clone-detection`:** detección automática al crear/editar identificadores de una unidad (serie, IMEI1/2, EID) contra todas las empresas (otras empresas solo se cuentan, nunca se exponen), consulta de registros Blockchain de las coincidencias, alerta + revisión + unidad en `en_revision` (bloquea su venta). Endpoints `POST /scan`, `POST /units/{id}/check`, `GET /reviews`, `GET /reviews/{id}`, `PATCH /reviews/{id}` (`clon_confirmado` → `retirado`, `descartado` → estado previo). Una revisión resuelta es definitiva para ese identificador. Página web `/clone-detection`.
+* **CU-041 (P5) `/api/v1/return-verification`:** búsqueda de venta por código (`V-000123`) o N° de factura, unidades vendidas, verificación de serie/IMEI con registro persistente y alerta `fraude_devolucion` si no coincide. `PATCH /api/v1/returns/{id}/estado` a `aprobada`/`procesada` ahora devuelve **409** si alguna unidad no tiene una verificación exitosa (cambio de contrato pedido por la HU). Pestaña "Verificación antifraude" en `/post-sales`.
+* **Pruebas:** 280 tests verdes (252 previos + 28 nuevos) contra PostgreSQL local en Docker (`traza-db`, `127.0.0.1:5435`, restaurado desde `docs/informes/supabase_dump_completo.sql`). Verificador independiente: S1–S13 PASS. Revisión nativa aprobada tras una corrección (revisiones resueltas no se reabren).
+
+### Despliegue AWS (us-east-1, cuenta 238391222527) — ver `trazabilidad/deploy/aws/README.md`
+* Frontend: S3 privado `traza-web-238391222527` + CloudFront `E33FBHZPV5A2Y7` → **https://d1h2syuzohtixp.cloudfront.net**
+* Backend: EC2 t3.micro `i-087eba42d44288160` (Docker, IP elástica 32.193.70.222, solo accesible desde CloudFront) detrás de `/api/*` y `/health`.
+* Base: RDS PostgreSQL 17 `traza-db` (privada), restaurada desde el dump + migración aplicada.
+* Secretos en SSM Parameter Store (`/traza/*`). Sin claves opcionales (Gemini, SMTP, Stripe, Blockchain) configuradas.
 
 ## 0. Sesión actual (2026-11-23): Migración Integral de Base de Datos y Poblado en Supabase Cloud
 

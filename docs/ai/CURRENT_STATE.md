@@ -5,6 +5,12 @@
 > **Última Actualización:** 2026-11-23 (Resolución Integral del Asistente por Voz CU-022: Integración de gráficos vectoriales interactivos SVG en frontend y ReportLab en exportación PDF; corrección de firma en generador Excel con 252 tests verdes al 100%; diagnóstico y guía para error 'network' de Web Speech API)  
 > **Branch Principal:** `main` (o rama de desarrollo activa)
 
+## Actualización 2026-12-08: Antifraude y AWS
+* Nuevos controladores: `p4_trazabilidad/controllers/cu040_deteccion_clonacion/clone_detection_controller.py` (`/clone-detection`) y `p5_comercial/controllers/cu041_verificacion_devolucion/verification_controller.py` (`/return-verification`); servicio compartido `app/services/clone_detection_service.py` invocado desde `unit_controller.py`.
+* Cambio de comportamiento: `PATCH /returns/{id}/estado` exige verificación antifraude exitosa para `aprobada`/`procesada` (409 si falta).
+* Suite: **280 tests verdes** (`DATABASE_URL=postgresql+psycopg://postgres:traza@127.0.0.1:5435/traza .venv/bin/pytest tests/`). Los tests usan `settings.DATABASE_URL`: nunca correrlos contra la base de producción.
+* Producción AWS: https://d1h2syuzohtixp.cloudfront.net (detalle en `trazabilidad/deploy/aws/README.md`).
+
 ---
 
 ## 1. Resumen Ejecutivo de la Base de Código

@@ -53,6 +53,8 @@ Alineada con la tabla de la Sección 3.9 (páginas 92-94) del documento `sprint#
 | **CU-037** | Gestionar Suscripción y Pagos | 3 | ✓ | — | Alta | P8 | **Implementado** |
 | **CU-038** | Controlar Cuotas y Consumo | 3 | ✓ (Backend) | — | Alta | P8 | **Planificado (Sprint 4)** |
 | **CU-039** | Gestionar Facturación e Historial | 3 | ✓ | — | Media | P8 | **Implementado (Stripe Checkout en facturas, activa suscripción)** |
+| **CU-040** | Detectar Dispositivos Clonados (IMEI/Serie/EID duplicados) | 5 | ✓ | — | Alta | P4 | **Implementado** (`/clone-detection`, ADR-017) |
+| **CU-041** | Verificar Antifraude en Devoluciones | 5 | ✓ | — | Alta | P5 | **Implementado** (`/return-verification`, ADR-017) |
 | **CU-040** | Notificar Eventos de Facturación | 3 | ✓ | ✓ | Media | P8 | **Planificado (Sprint 4)** |
 
 ---
