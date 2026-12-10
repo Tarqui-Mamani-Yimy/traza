@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:trazabilidad_mobile/core/api_config.dart';
 import 'package:trazabilidad_mobile/controllers/clone_detection_controller.dart';
 import 'package:trazabilidad_mobile/controllers/clone_detection_service.dart';
 import 'package:trazabilidad_mobile/models/clone_detection_model.dart';
@@ -108,5 +109,11 @@ void main() {
         _json({'detail': 'La revisión ya fue resuelta (descartado).'}, 409)));
     final err = await c.resolve(7, 'descartado', 'abc');
     expect(err, 'La revisión ya fue resuelta (descartado).');
+  });
+
+  test('404 without API detail (wrong server) explains how to switch to AWS', () async {
+    final c = _ctrl(MockClient((req) async => http.Response(jsonEncode({'status': 'error', 'code': 404, 'message': 'Application not found'}), 404)));
+    await c.load(estado: 'descartado');
+    expect(c.errorMessage, ApiConfig.wrongServerMessage);
   });
 }

@@ -38,7 +38,7 @@ class CloneDetectionService {
       case 403:
         return 'No tiene permisos para esta acción.';
       case 404:
-        return 'Revisión no encontrada.';
+        return ApiConfig.wrongServerMessage;
     }
     return 'Error del servidor (${r.statusCode})';
   }

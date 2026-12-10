@@ -11,9 +11,14 @@ class ApiConfig {
   static const String wifiLanHost = 'http://192.168.1.2:8000/api/v1';
   static const String emulatorHost = 'http://10.0.2.2:8000/api/v1';
 
+  /// Shown when the configured host answers 404 without the API's JSON `detail`
+  /// (e.g. the retired Railway app): the endpoint does not exist on that server.
+  static const String wrongServerMessage =
+      'El servidor configurado no tiene esta función. En el login toca el ícono de servidor y elige "AWS (CloudFront)".';
+
+  /// cloudRailway is retired (its app answers 404 to everything): it is no longer auto-selected.
   static const List<String> candidateHosts = [
     cloudAws,
-    cloudRailway,
     usbLocalhost,
     wifiLanHost,
     emulatorHost,
@@ -38,9 +43,15 @@ class ApiConfig {
     try {
       final saved = await SecureStorageService.getServerUrl();
       if (saved != null && saved.trim().isNotEmpty) {
-        _activeBaseUrl = _normalizeUrl(saved);
-        debugPrint('[ApiConfig] Usando URL guardada: $_activeBaseUrl');
-        return;
+        final normalized = _normalizeUrl(saved);
+        // Keep the saved host only if it is a live API; a retired or unreachable
+        // host (e.g. the old Railway app) falls back to auto-detection (AWS first).
+        if (normalized != cloudRailway && await testConnection(normalized)) {
+          _activeBaseUrl = normalized;
+          debugPrint('[ApiConfig] Usando URL guardada: $_activeBaseUrl');
+          return;
+        }
+        debugPrint('[ApiConfig] URL guardada no disponible ($normalized), auto-detectando');
       }
 
       // Auto-detección rápida inicial
@@ -78,12 +89,14 @@ class ApiConfig {
   }
 
   /// Prueba si un host responde HTTP (el endpoint /auth/me responde 401 si está vivo)
-  static Future<bool> testConnection(String url, {Duration timeout = const Duration(milliseconds: 1800)}) async {
+  /// A live API answers /auth/me with 401 (no token) or 200; any other status
+  /// (e.g. a platform 404 page) means the host does not serve this API.
+  static Future<bool> testConnection(String url, {Duration timeout = const Duration(seconds: 6)}) async {
     final normalized = _normalizeUrl(url);
     try {
       final uri = Uri.parse('$normalized/auth/me');
       final resp = await http.get(uri).timeout(timeout);
-      return resp.statusCode > 0;
+      return resp.statusCode == 401 || resp.statusCode == 200;
     } catch (_) {
       return false;
     }

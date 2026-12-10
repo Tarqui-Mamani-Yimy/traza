@@ -39,6 +39,7 @@ class ReturnVerificationService {
         return d.toString();
       }
     } catch (_) {}
+    if (r.statusCode == 404) return ApiConfig.wrongServerMessage;
     return 'Error del servidor (${r.statusCode})';
   }
 

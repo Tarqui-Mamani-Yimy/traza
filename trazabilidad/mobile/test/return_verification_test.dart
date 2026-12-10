@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:trazabilidad_mobile/core/api_config.dart';
 import 'package:trazabilidad_mobile/controllers/return_verification_controller.dart';
 import 'package:trazabilidad_mobile/controllers/return_verification_service.dart';
 import 'package:trazabilidad_mobile/models/return_verification_model.dart';
@@ -158,5 +159,11 @@ void main() {
     await c.approveReturn();
     expect(c.createdReturn!.estado, 'aprobada');
     expect(c.successMessage, isNotNull);
+  });
+
+  test('404 without API detail (wrong server) explains how to switch to AWS', () async {
+    final c = _make((req) async => http.Response(jsonEncode({'status': 'error', 'code': 404, 'message': 'Application not found'}), 404));
+    await c.search('F-DEMO-0001');
+    expect(c.errorMessage, ApiConfig.wrongServerMessage);
   });
 }
