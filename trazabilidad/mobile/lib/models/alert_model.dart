@@ -35,7 +35,19 @@ class AlertModel {
   bool get esCritica => gravedad == 'critica';
   bool get estaPendiente => estado == 'pendiente';
 
-  String get tipoLegible => tipoalerta.replaceAll('_', ' ');
+  static const Map<String, String> tipoLabels = {
+    'clonacion_dispositivo': 'Posible clonación',
+    'fraude_devolucion': 'Fraude en devolución',
+    'fraude_autenticidad': 'Fraude de autenticidad',
+    'inconsistencia_cadena': 'Inconsistencia de cadena',
+    'retraso_aduanero': 'Retraso aduanero',
+    'vencimiento_garantia': 'Vencimiento de garantía',
+    'temperatura': 'Temperatura',
+    'humedad': 'Humedad',
+    'vibracion': 'Vibración',
+  };
+
+  String get tipoLegible => tipoLabels[tipoalerta] ?? tipoalerta.replaceAll('_', ' ');
 
   factory AlertModel.fromJson(Map<String, dynamic> json) {
     return AlertModel(

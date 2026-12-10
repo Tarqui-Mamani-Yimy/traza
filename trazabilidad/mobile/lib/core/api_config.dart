@@ -1,17 +1,18 @@
 import 'dart:async';
-import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
 import 'package:http/http.dart' as http;
 import 'secure_storage.dart';
 
 class ApiConfig {
   /// Presets recomendados según el tipo de conexión:
+  static const String cloudAws = 'https://d1h2syuzohtixp.cloudfront.net/api/v1';
   static const String cloudRailway = 'https://grupo5si2-production-380b.up.railway.app/api/v1';
   static const String usbLocalhost = 'http://127.0.0.1:8000/api/v1';
   static const String wifiLanHost = 'http://192.168.1.2:8000/api/v1';
   static const String emulatorHost = 'http://10.0.2.2:8000/api/v1';
 
   static const List<String> candidateHosts = [
+    cloudAws,
     cloudRailway,
     usbLocalhost,
     wifiLanHost,
@@ -23,13 +24,8 @@ class ApiConfig {
 
   static String get _defaultBaseUrl {
     if (kIsWeb) return usbLocalhost;
-    try {
-      if (Platform.isAndroid) {
-        // En celular físico con USB (adb reverse tcp:8000 tcp:8000), 127.0.0.1 es el canal directo
-        return usbLocalhost;
-      }
-    } catch (_) {}
-    return usbLocalhost;
+    // Default to the AWS deployment; local hosts stay selectable from the login screen.
+    return cloudAws;
   }
 
   static String get baseUrl => _activeBaseUrl;
@@ -136,6 +132,17 @@ class ApiConfig {
   static String get tenantCatalog => '$baseUrl/tenant-catalog';
   static String get aiVoiceReport => '$baseUrl/ai/voice-report';
   static String get pricingRecommendations => '$baseUrl/tenant-catalog/recommendations';
+  // CU-040: clone detection
+  static String get cloneDetectionScan => '$baseUrl/clone-detection/scan';
+  static String get cloneDetectionReviews => '$baseUrl/clone-detection/reviews';
+  static String cloneDetectionReview(int idrevision) => '$baseUrl/clone-detection/reviews/$idrevision';
+  static String cloneDetectionUnitCheck(int idunidad) => '$baseUrl/clone-detection/units/$idunidad/check';
+  // CU-041: return anti-fraud verification (+ CU-029 returns)
+  static String get returnVerification => '$baseUrl/return-verification';
+  static String get returnVerificationSales => '$baseUrl/return-verification/sales';
+  static String returnVerificationHistory(int idventa) => '$baseUrl/return-verification/sales/$idventa/verifications';
+  static String get returns => '$baseUrl/returns';
+  static String returnEstado(int iddevolucion) => '$baseUrl/returns/$iddevolucion/estado';
   static String aiReportExport(String reportId, String format) => '$baseUrl/ai/reports/$reportId/export?format=$format';
 }
 
