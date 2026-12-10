@@ -33,6 +33,7 @@ Branch: `feature/antifraude-clonacion-devoluciones` · Delivery: ask-on-risk · 
 - S15 "si, quiero que dejes poblado para hacer mis propias pruebas" — demo data for CU-040/CU-041 in tenant 1 (local + AWS), with a guide.
 - S16 Keep the E2E tests in the repo (answer "si" to the offer).
 - S17 Fix UI issues 2 and 3 found by E2E.
+- S18 "si, en el mobile mas quiero que se haga" — mobile (Flutter) version of CU-041 with camera barcode scan + create/approve return, CU-040 review list/detail/resolve, readable alert type labels, app pointing to the AWS deployment.
 
 ## Tasks
 - [x] T1 S3,S4,S7,S12,S13 foundation: migration + models — inline — 0bc06e4
@@ -44,6 +45,10 @@ Branch: `feature/antifraude-clonacion-devoluciones` · Delivery: ask-on-risk · 
 - [x] T6 S15 demo seed script (idempotent, --remove) run local + AWS — inline — 7ef7430
 - [x] T7 S16 Playwright E2E suite in repo using the demo seed — inline — 7ef7430
 - [x] T8 S17 UI fixes (EID wrap, selector reset) + lazy import fix — inline — 2e3ea29
+
+- [x] T9 S18 shared mobile edits — inline — 359c9c4, a003d32
+- [x] T10 S18 mobile CU-041 + scanner + tests — delegated — 70dff95
+- [x] T11 S18 mobile CU-040 + tests — delegated — 88abb55
 
 ## Log
 - L1 (2026-12-08) user request: "PRIMERO: Detección inteligente de dispositivos clonados y SEGUNDO:Sistema antifraude en devoluciones, ademas de que me pasaron lo siguiente, como HU pero desordenado, puedes filtrarlo por favor [HU texts quoted in Specs] ... una vez terminado esto quiero que hagas el despliegue en aws, en donde te abri un compañero en el que te puedes apoyar es agy con el modelo de Neon, ayudate con el"
@@ -58,3 +63,5 @@ Branch: `feature/antifraude-clonacion-devoluciones` · Delivery: ask-on-risk · 
 - L10 (2026-12-08) user: "si, quiero que dejes poblado para hacer mis propias pruebas" → T6-T8.
 - L11 E2E: ad-hoc 14/14 on clean local DB; repo suite 10/10 local, 9/9 on AWS (scan excluded so real units are not flagged). Seed reset verified idempotent and restores non-demo units flagged by a scan. Demo data reseeded on local + AWS after the runs. Pre-existing: protected routes redirect to /dashboard on direct load/F5.
 - L12 RDD assess 54de85a..HEAD (2e3ea29, 7ef7430, docs): medium, review_due=false (under_budget); no native review started.
+- L13 (2026-12-09) user: "si, en el mobile mas quiero que se haga" → T9-T11. Route: two independent units (disjoint files) in parallel; parent owns shared files.
+- L14 mobile seam: flutter analyze no issues; flutter test 12/12; live read-only smoke test of both services against AWS OK; `flutter build apk --debug` OK. Camera scan not exercised on a physical device.
