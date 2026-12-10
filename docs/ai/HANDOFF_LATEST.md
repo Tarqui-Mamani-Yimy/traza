@@ -23,6 +23,12 @@
 * Suite Playwright `trazabilidad/frontend/e2e/antifraud.spec.ts` (`npm run e2e`): 10/10 en local y 9/9 en AWS (sin el escaneo).
 * Hallazgo previo, no corregido: abrir una ruta protegida por URL directa o con F5 redirige a `/dashboard`.
 
+### App móvil (2026-12-09)
+* CU-041 móvil: `lib/views/return_verification_view.dart`, con escáner de código de barras (`views/widgets/barcode_scan_sheet.dart`, `mobile_scanner`), registro de la devolución y aprobación (muestra el 409).
+* CU-040 móvil: `lib/views/clone_detection_view.dart` + `clone_review_detail_view.dart` (lista, detalle, escaneo y resolución solo para el Admin).
+* La app apunta por defecto a AWS (`ApiConfig.cloudAws`), con un chip "AWS (CloudFront)" en el login. Las alertas muestran nombres legibles.
+* Pruebas: `flutter test` 12/12, `flutter analyze` sin problemas y smoke test en vivo contra AWS OK. La cámara física no se probó en un dispositivo.
+
 ### Despliegue AWS (us-east-1, cuenta 238391222527) — ver `trazabilidad/deploy/aws/README.md`
 * Frontend: S3 privado `traza-web-238391222527` + CloudFront `E33FBHZPV5A2Y7` → **https://d1h2syuzohtixp.cloudfront.net**
 * Backend: EC2 t3.micro `i-087eba42d44288160` (Docker, IP elástica 32.193.70.222, solo accesible desde CloudFront) detrás de `/api/*` y `/health`.

@@ -16,6 +16,10 @@ import 'qr_generator_view.dart';
 import 'qr_scanner_view.dart';
 import 'trace_history_view.dart';
 import 'alerts_view.dart';
+import 'clone_detection_view.dart';
+import 'return_verification_view.dart';
+import '../controllers/clone_detection_controller.dart';
+import '../controllers/return_verification_controller.dart';
 import 'shipment_list_view.dart';
 import 'purchase_list_view.dart';
 import 'consumer_history_view.dart';
@@ -90,6 +94,11 @@ class _DashboardViewState extends State<DashboardView> {
   Widget build(BuildContext context) {
     final user = widget.authController.currentUser;
     final esConsumidor = user?.roles.any((rol) => rol.toLowerCase() == 'consumidor') ?? false;
+    final roles = user?.roles ?? const <String>[];
+    bool hasAnyRole(List<String> allowed) => roles.any(allowed.contains);
+    final canSeeClones = hasAnyRole(const ['SuperAdministrador', 'AdministradorEmpresa', 'GestorOperaciones', 'Auditor']);
+    final canManageClones = hasAnyRole(const ['SuperAdministrador', 'AdministradorEmpresa']);
+    final canVerifyReturns = hasAnyRole(const ['AdministradorEmpresa', 'GestorVentasPostventa']);
 
     return Scaffold(
       backgroundColor: const Color(0xFF0F172A),
@@ -882,6 +891,39 @@ class _DashboardViewState extends State<DashboardView> {
             ),
             const SizedBox(height: 12),
 
+            // Tarjeta CU-040: Detección de dispositivos clonados
+            if (canSeeClones) ...[
+              _antifraudCard(
+                context,
+                icon: Icons.content_copy_rounded,
+                color: const Color(0xFFA855F7),
+                title: 'Detección de Clonados (CU-040)',
+                subtitle: 'IMEI, serie o EID duplicados: revisar alertas y registrar el resultado',
+                onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => CloneDetectionView(
+                    controller: CloneDetectionController(),
+                    canManage: canManageClones,
+                  ),
+                )),
+              ),
+              const SizedBox(height: 12),
+            ],
+
+            // Tarjeta CU-041: Verificación antifraude de devoluciones
+            if (canVerifyReturns) ...[
+              _antifraudCard(
+                context,
+                icon: Icons.qr_code_scanner_rounded,
+                color: const Color(0xFF22C55E),
+                title: 'Verificación Antifraude (CU-041)',
+                subtitle: 'Escanear IMEI y serie del equipo devuelto y compararlo con la venta',
+                onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => ReturnVerificationView(controller: ReturnVerificationController()),
+                )),
+              ),
+              const SizedBox(height: 12),
+            ],
+
             // Tarjeta CU-021: Envíos y Telemetría de Transporte
             Card(
               color: const Color(0xFF1E293B),
@@ -1249,6 +1291,56 @@ class _DashboardViewState extends State<DashboardView> {
           const SizedBox(height: 2),
           Text(value, style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w500)),
         ],
+      ),
+    );
+  }
+
+  /// Module card used by the anti-fraud entries (CU-040 / CU-041).
+  Widget _antifraudCard(
+    BuildContext context, {
+    required IconData icon,
+    required Color color,
+    required String title,
+    required String subtitle,
+    required VoidCallback onTap,
+  }) {
+    return Card(
+      color: const Color(0xFF1E293B),
+      elevation: 4,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: color, width: 1.2),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(18.0),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(icon, size: 30, color: color),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
+                    const SizedBox(height: 4),
+                    Text(subtitle, style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
+                  ],
+                ),
+              ),
+              Icon(Icons.arrow_forward_ios_rounded, size: 18, color: color),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -38,6 +38,16 @@ Pruebas sugeridas:
 3. Ingresar la serie real, aunque sea en minúsculas o con espacios en el IMEI: aparece "Coincide" y **Continuar con la devolución** precarga el formulario.
 4. En la pestaña Devoluciones, cambiar el estado a `aprobada`. Funciona solo si cada unidad tiene una verificación exitosa.
 
+## En la app móvil (Flutter)
+La app apunta por defecto a AWS. En el login, el ícono de servidor permite elegir "AWS (CloudFront)", USB, Wi-Fi o Emulador. Entrá con las mismas credenciales.
+- **Detección de Clonados (CU-040):** tarjeta en el dashboard (roles Admin, Gestor de Operaciones y Auditor). Tiene filtros por estado, detalle y, solo para el Admin, "Escanear inventario" y el formulario para resolver.
+- **Verificación Antifraude (CU-041):** tarjeta en el dashboard (roles Admin y Gestor de Ventas/Postventa).
+  1. Buscá `F-DEMO-0001` y elegí la unidad.
+  2. Usá el botón de cámara de cada campo para escanear el código de barras de la serie o del IMEI, o escribilos a mano.
+  3. Si coincide, tocá **Registrar devolución** y después **Aprobar devolución**.
+  4. Con `F-DEMO-0002`, verificando solo una unidad, la aprobación muestra el bloqueo (409).
+  5. Para probar el escáner sin caja real, generá en la PC un código de barras Code128 con el texto `DEMO-AF-VTA-01` (cualquier generador online) y escanealo desde la pantalla.
+
 ## Volver a empezar
 
 Para resetear solo los datos demo (borra y recrea todo lo `DEMO-AF-`; el resto queda igual):
